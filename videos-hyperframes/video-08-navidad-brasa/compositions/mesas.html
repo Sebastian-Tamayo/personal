@@ -1,0 +1,86 @@
+<template>
+  <style>
+    @font-face { font-family: "Fraunces"; src: url("assets/fonts/fraunces-800.ttf") format("truetype"); font-weight: 800; }
+    @font-face { font-family: "Plus Jakarta Sans"; src: url("assets/fonts/jakarta-500.ttf") format("truetype"); font-weight: 500; }
+    @font-face { font-family: "Plus Jakarta Sans"; src: url("assets/fonts/jakarta-700.ttf") format("truetype"); font-weight: 700; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #1C1613; }
+    #mesas-stage { position: absolute; inset: 0; background: #1C1613; }
+    #mesas-safe { position: absolute; top: 288px; right: 160px; bottom: 672px; left: 120px; }
+    h2, p { margin: 0; }
+    #mesas-kicker {
+      margin-top: 8px;
+      font-family: "Plus Jakarta Sans", sans-serif; font-weight: 700; font-size: 28px;
+      letter-spacing: 0.18em; color: #D89A52; text-align: center;
+    }
+    #mesas-title {
+      margin-top: 10px;
+      font-family: "Fraunces", serif; font-weight: 800; font-size: 64px;
+      line-height: 0.94; color: #FAF3E8; text-align: center;
+    }
+    #mesas-card {
+      position: absolute; left: 20px; top: 196px; width: 740px;
+      padding: 28px 32px 12px; border-radius: 22px;
+      background: #FAF3E8; border: 3px solid #D89A52;
+    }
+    #mesas-card-head {
+      font-family: "Fraunces", serif; font-weight: 800; font-size: 32px;
+      color: #1C1613; text-align: center; letter-spacing: 0.04em;
+      padding-bottom: 16px; border-bottom: 2px solid #D89A52;
+    }
+    .mesas-row { padding: 22px 0 18px; border-bottom: 1px solid rgba(28, 22, 19, 0.16); }
+    .mesas-row:last-child { border-bottom: 0; }
+    .mesas-line { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+    .mesas-name {
+      font-family: "Fraunces", serif; font-weight: 800; font-size: 34px;
+      line-height: 1.05; color: #1C1613;
+    }
+    .mesas-price {
+      font-family: "Plus Jakarta Sans", sans-serif; font-weight: 700; font-size: 36px;
+      color: #C4491D; white-space: nowrap;
+    }
+    .mesas-detail {
+      margin-top: 8px;
+      font-family: "Plus Jakarta Sans", sans-serif; font-weight: 500; font-size: 28px;
+      line-height: 1.25; color: #1C1613;
+    }
+  </style>
+  <div id="root" data-composition-id="mesas" data-width="1080" data-height="1920">
+    <div id="mesas-stage">
+      <div id="mesas-safe">
+        <p id="mesas-kicker" class="clip" data-start="0.08" data-duration="3.67">CARTA</p>
+        <h2 id="mesas-title" class="clip" data-start="0.17" data-duration="3.58">MESAS Y<br />GRUPOS</h2>
+        <article id="mesas-card" class="clip" data-start="0.26" data-duration="3.49">
+          <p id="mesas-card-head">PARRILLADAS DE LA CASA</p>
+          <div id="mesas-row-2" class="mesas-row">
+            <div class="mesas-line">
+              <p class="mesas-name">Parrillada mixta · 2 personas</p>
+              <p class="mesas-price">25 €</p>
+            </div>
+            <p class="mesas-detail">Morcilla, cerdo, ternera, chorizo, costilla, lacón y pollo. Con patatas y ensalada.</p>
+          </div>
+          <div id="mesas-row-4" class="mesas-row">
+            <div class="mesas-line">
+              <p class="mesas-name">Parrillada mixta · 4 personas</p>
+              <p class="mesas-price">50 €</p>
+            </div>
+            <p class="mesas-detail">Para compartir. Con patatas y ensalada.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+  <script>
+    gsap.registerPlugin(CustomEase);
+    CustomEase.create("brasa", "0.16, 1, 0.3, 1");
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#mesas-stage", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.inOut" }, 0);
+    tl.fromTo("#mesas-kicker", { opacity: 0, y: 20, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.42, ease: "brasa" }, 0.08);
+    tl.fromTo("#mesas-title", { opacity: 0, y: 20, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.42, ease: "brasa" }, 0.17);
+    tl.fromTo("#mesas-card", { opacity: 0, y: 20, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.42, ease: "brasa" }, 0.26);
+    tl.fromTo("#mesas-row-2", { opacity: 0, y: 20, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.42, ease: "brasa" }, 0.35);
+    tl.fromTo("#mesas-row-4", { opacity: 0, y: 20, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.42, ease: "brasa" }, 0.44);
+    tl.fromTo("#mesas-stage", { opacity: 1 }, { opacity: 0, duration: 0.35, ease: "power2.inOut", immediateRender: false }, 3.4);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["mesas"] = tl;
+  </script>
+</template>
