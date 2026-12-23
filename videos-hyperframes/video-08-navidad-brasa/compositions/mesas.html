@@ -1,0 +1,57 @@
+<template>
+  <style>
+    @font-face { font-family: "Fraunces"; src: url("assets/fonts/fraunces-800.ttf") format("truetype"); font-weight: 800; }
+    @font-face { font-family: "Plus Jakarta Sans"; src: url("assets/fonts/jakarta-700.ttf") format("truetype"); font-weight: 700; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #1C1613; }
+    #mesas-stage { position: absolute; inset: 0; background: #1C1613; }
+    #mesas-safe { position: absolute; top: 288px; right: 160px; bottom: 672px; left: 120px; }
+    h2 { margin: 0; }
+    #mesas-title {
+      font-family: "Fraunces", serif; font-weight: 800; font-size: 68px;
+      line-height: 0.94; color: #FAF3E8; text-align: center; margin-top: 16px;
+    }
+    #mesas-frame {
+      position: absolute; left: 0; top: 156px; width: 800px; height: 504px;
+      overflow: hidden; border: 3px solid #D89A52; border-radius: 18px; background: #FAF3E8;
+    }
+    #mesas-cam { position: absolute; inset: 0; }
+    #mesas-carta {
+      position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; object-position: center center;
+    }
+    .mesas-chip {
+      position: absolute; left: 0; width: 800px;
+      padding: 16px 22px; border-radius: 999px; background: #FAF3E8; color: #1C1613;
+      font-family: "Plus Jakarta Sans", sans-serif; font-weight: 700; font-size: 32px; text-align: center;
+    }
+    #mesas-chip-2 { top: 680px; }
+    #mesas-chip-4 { top: 764px; }
+  </style>
+  <div id="root" data-composition-id="mesas" data-width="1080" data-height="1920">
+    <div id="mesas-stage">
+      <div id="mesas-safe">
+        <h2 id="mesas-title" class="clip" data-start="0.08" data-duration="3.67">MESAS Y<br />GRUPOS</h2>
+        <div id="mesas-frame" class="clip" data-start="0.17" data-duration="3.58">
+          <div id="mesas-cam">
+            <img id="mesas-carta" src="assets/carta-parrilladas.jpg" alt="Carta de parrilladas de El Puerto" />
+          </div>
+        </div>
+        <p id="mesas-chip-2" class="mesas-chip clip" data-start="0.26" data-duration="3.49">Parrillada 2p · 25 €</p>
+        <p id="mesas-chip-4" class="mesas-chip clip" data-start="0.35" data-duration="3.4">Parrillada 4p · 50 €</p>
+      </div>
+    </div>
+  </div>
+  <script>
+    gsap.registerPlugin(CustomEase);
+    CustomEase.create("brasa", "0.16, 1, 0.3, 1");
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#mesas-stage", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.inOut" }, 0);
+    tl.fromTo("#mesas-cam", { scale: 1.03 }, { scale: 1.08, duration: 3.75, ease: "none" }, 0);
+    tl.fromTo("#mesas-title", { opacity: 0, y: 20, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.42, ease: "brasa" }, 0.08);
+    tl.fromTo("#mesas-frame", { opacity: 0, y: 20, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.42, ease: "brasa" }, 0.17);
+    tl.fromTo("#mesas-chip-2", { opacity: 0, y: 20, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.42, ease: "brasa" }, 0.26);
+    tl.fromTo("#mesas-chip-4", { opacity: 0, y: 20, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.42, ease: "brasa" }, 0.35);
+    tl.fromTo("#mesas-stage", { opacity: 1 }, { opacity: 0, duration: 0.35, ease: "power2.inOut", immediateRender: false }, 3.4);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["mesas"] = tl;
+  </script>
+</template>

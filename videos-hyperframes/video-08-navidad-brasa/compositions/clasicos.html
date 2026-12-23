@@ -1,0 +1,106 @@
+<template>
+  <style>
+    @font-face { font-family: "Fraunces"; src: url("assets/fonts/fraunces-800.ttf") format("truetype"); font-weight: 800; }
+    @font-face { font-family: "Plus Jakarta Sans"; src: url("assets/fonts/jakarta-700.ttf") format("truetype"); font-weight: 700; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #1C1613; }
+    #clasicos-stage { position: absolute; inset: 0; }
+    #clasicos-cam { position: absolute; inset: 0; }
+    #clasicos-photo {
+      position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover;
+    }
+    #clasicos-grade {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(28,22,19,0.72) 0%, rgba(28,22,19,0.48) 42%, rgba(28,22,19,0.86) 100%);
+    }
+    #clasicos-safe { position: absolute; top: 288px; right: 160px; bottom: 672px; left: 120px; }
+    h2 { margin: 0; }
+    #clasicos-title {
+      font-family: "Fraunces", serif; font-weight: 800; font-size: 64px;
+      line-height: 0.94; color: #FAF3E8; text-align: center; margin-top: 16px;
+    }
+    #clasicos-frame-brasa {
+      position: absolute; left: 20px; top: 140px; width: 760px; height: 360px;
+      overflow: hidden; border: 3px solid #D89A52; border-radius: 16px; background: #FAF3E8;
+    }
+    #clasicos-frame-postre {
+      position: absolute; left: 20px; top: 512px; width: 760px; height: 230px;
+      overflow: hidden; border: 3px solid #D89A52; border-radius: 16px; background: #FAF3E8;
+    }
+    #clasicos-brasa-cam, #clasicos-postre-cam { position: absolute; inset: 0; }
+    #clasicos-brasa, #clasicos-postre {
+      position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; object-position: center center;
+    }
+    .clasicos-chip {
+      position: absolute; left: 20px; width: 760px;
+      padding: 12px 18px; border-radius: 999px; background: #FAF3E8; color: #1C1613;
+      font-family: "Plus Jakarta Sans", sans-serif; font-weight: 700; font-size: 30px; text-align: center;
+    }
+    #clasicos-pack { top: 756px; }
+    #clasicos-cachopo { top: 820px; }
+    #clasicos-postres { top: 884px; }
+    .chispa { position: absolute; width: 9px; height: 9px; border-radius: 50%; }
+  </style>
+  <div id="root" data-composition-id="clasicos" data-width="1080" data-height="1920">
+    <div id="clasicos-stage">
+      <div id="clasicos-cam">
+        <img id="clasicos-photo" src="assets/hero-piedra.webp" alt="Muro de piedra y brasa" />
+      </div>
+      <div id="clasicos-grade"></div>
+      <span id="chispa-0" class="chispa clip" data-start="0" data-duration="3.75" style="left:90px;top:1500px;background:#D89A52"></span>
+      <span id="chispa-1" class="chispa clip" data-start="0" data-duration="3.75" style="left:150px;top:1620px;background:#C4491D"></span>
+      <span id="chispa-2" class="chispa clip" data-start="0" data-duration="3.75" style="left:220px;top:1540px;background:#D89A52"></span>
+      <span id="chispa-3" class="chispa clip" data-start="0" data-duration="3.75" style="left:300px;top:1700px;background:#C4491D"></span>
+      <span id="chispa-4" class="chispa clip" data-start="0" data-duration="3.75" style="left:380px;top:1480px;background:#D89A52"></span>
+      <span id="chispa-5" class="chispa clip" data-start="0" data-duration="3.75" style="left:460px;top:1740px;background:#C4491D"></span>
+      <span id="chispa-6" class="chispa clip" data-start="0" data-duration="3.75" style="left:530px;top:1580px;background:#D89A52"></span>
+      <span id="chispa-7" class="chispa clip" data-start="0" data-duration="3.75" style="left:610px;top:1660px;background:#C4491D"></span>
+      <span id="chispa-8" class="chispa clip" data-start="0" data-duration="3.75" style="left:690px;top:1510px;background:#D89A52"></span>
+      <span id="chispa-9" class="chispa clip" data-start="0" data-duration="3.75" style="left:770px;top:1760px;background:#C4491D"></span>
+      <span id="chispa-10" class="chispa clip" data-start="0" data-duration="3.75" style="left:850px;top:1560px;background:#D89A52"></span>
+      <span id="chispa-11" class="chispa clip" data-start="0" data-duration="3.75" style="left:930px;top:1680px;background:#C4491D"></span>
+      <span id="chispa-12" class="chispa clip" data-start="0" data-duration="3.75" style="left:120px;top:1800px;background:#D89A52"></span>
+      <span id="chispa-13" class="chispa clip" data-start="0" data-duration="3.75" style="left:280px;top:1840px;background:#C4491D"></span>
+      <span id="chispa-14" class="chispa clip" data-start="0" data-duration="3.75" style="left:500px;top:1820px;background:#D89A52"></span>
+      <span id="chispa-15" class="chispa clip" data-start="0" data-duration="3.75" style="left:700px;top:1860px;background:#C4491D"></span>
+      <span id="chispa-16" class="chispa clip" data-start="0" data-duration="3.75" style="left:860px;top:1780px;background:#D89A52"></span>
+      <span id="chispa-17" class="chispa clip" data-start="0" data-duration="3.75" style="left:1000px;top:1600px;background:#C4491D"></span>
+      <div id="clasicos-safe">
+        <h2 id="clasicos-title" class="clip" data-start="0.1" data-duration="3.65">CLÁSICOS<br />DE FIESTA</h2>
+        <div id="clasicos-frame-brasa" class="clip" data-start="0.19" data-duration="3.56">
+          <div id="clasicos-brasa-cam">
+            <img id="clasicos-brasa" src="assets/carta-brasa.jpg" alt="Carta de la brasa de El Puerto" />
+          </div>
+        </div>
+        <div id="clasicos-frame-postre" class="clip" data-start="0.28" data-duration="3.47">
+          <div id="clasicos-postre-cam">
+            <img id="clasicos-postre" src="assets/carta-postres.jpg" alt="Carta de postres de El Puerto" />
+          </div>
+        </div>
+        <p id="clasicos-pack" class="clasicos-chip clip" data-start="0.37" data-duration="3.38">Pack Familiar · 30 €</p>
+        <p id="clasicos-cachopo" class="clasicos-chip clip" data-start="0.46" data-duration="3.29">Cachopo cecina · 25 €</p>
+        <p id="clasicos-postres" class="clasicos-chip clip" data-start="0.55" data-duration="3.2">Postres · 5 €</p>
+      </div>
+    </div>
+  </div>
+  <script>
+    gsap.registerPlugin(CustomEase);
+    CustomEase.create("brasa", "0.16, 1, 0.3, 1");
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#clasicos-stage", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.inOut" }, 0);
+    tl.fromTo("#clasicos-cam", { scale: 1.02 }, { scale: 1.1, duration: 3.75, ease: "none" }, 0);
+    tl.fromTo("#clasicos-brasa-cam", { scale: 1.02 }, { scale: 1.07, duration: 3.75, ease: "none" }, 0);
+    tl.fromTo("#clasicos-postre-cam", { scale: 1.02 }, { scale: 1.07, duration: 3.75, ease: "none" }, 0);
+    tl.fromTo("#clasicos-title", { opacity: 0, y: 20, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.42, ease: "brasa" }, 0.1);
+    tl.fromTo("#clasicos-frame-brasa", { opacity: 0, y: 20, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.42, ease: "brasa" }, 0.19);
+    tl.fromTo("#clasicos-frame-postre", { opacity: 0, y: 20, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.42, ease: "brasa" }, 0.28);
+    tl.fromTo("#clasicos-pack", { opacity: 0, y: 20, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.42, ease: "brasa" }, 0.37);
+    tl.fromTo("#clasicos-cachopo", { opacity: 0, y: 20, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.42, ease: "brasa" }, 0.46);
+    tl.fromTo("#clasicos-postres", { opacity: 0, y: 20, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.42, ease: "brasa" }, 0.55);
+    for (let i = 0; i < 18; i++) {
+      tl.fromTo("#chispa-" + i, { opacity: 0.2, y: 0 }, { opacity: 0.95, y: -240 - (i % 5) * 16, duration: 3.2, ease: "none" }, 0.04 + (i % 6) * 0.09);
+    }
+    tl.fromTo("#clasicos-stage", { opacity: 1 }, { opacity: 0, duration: 0.35, ease: "power2.inOut", immediateRender: false }, 3.4);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["clasicos"] = tl;
+  </script>
+</template>
