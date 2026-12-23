@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Descargar vídeo · Casa Torino</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --ground: #140e0a;
+        --cream: #f4eadc;
+        --gold: #d4af67;
+        --ink: #fff8ee;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: var(--ground);
+        color: var(--ink);
+        font-family: Georgia, "Times New Roman", serif;
+      }
+      main {
+        width: min(520px, 100%);
+        margin: 0 auto;
+        padding: 28px 20px 48px;
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-size: 32px;
+        line-height: 1.1;
+        font-weight: 500;
+      }
+      p { margin: 0 0 16px; line-height: 1.45; }
+      .kicker {
+        margin-bottom: 10px;
+        color: var(--gold);
+        font-family: system-ui, sans-serif;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+      video {
+        display: block;
+        width: auto;
+        max-width: 100%;
+        height: auto;
+        max-height: 62vh;
+        margin: 18px auto;
+        background: #000;
+        border-radius: 16px;
+      }
+      a.btn {
+        display: block;
+        margin: 12px 0;
+        padding: 16px 18px;
+        border-radius: 14px;
+        background: var(--gold);
+        color: #1a120c;
+        font-family: system-ui, sans-serif;
+        font-size: 18px;
+        font-weight: 700;
+        text-align: center;
+        text-decoration: none;
+      }
+      a.secondary {
+        background: transparent;
+        color: var(--cream);
+        border: 1px solid #6d5840;
+      }
+      ol {
+        margin: 22px 0 0;
+        padding-left: 22px;
+        color: var(--cream);
+        font-family: system-ui, sans-serif;
+        font-size: 16px;
+      }
+      li { margin: 8px 0; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="kicker">Casa Torino</p>
+      <h1>Descargar el vídeo</h1>
+      <p>Horario de fiestas. El archivo de máxima calidad pesa unos 46 MB.</p>
+      <video controls playsinline preload="metadata" src="/__cursor/assets/casa-torino-horario-fiestas-4k.mp4"></video>
+      <a class="btn" href="/__cursor/assets/casa-torino-horario-fiestas-4k.mp4">Abrir vídeo 4K para guardarlo</a>
+      <a class="btn secondary" href="/__cursor/assets/casa-torino-horario-fiestas-1080.mp4">Abrir versión 1080p, más ligera</a>
+      <ol>
+        <li>Pulsa el botón dorado. El vídeo se abre fuera del chat.</li>
+        <li>En el iPhone, pulsa Compartir.</li>
+        <li>Elige Guardar vídeo, o Guardar en Archivos.</li>
+      </ol>
+    </main>
+  </body>
+</html>
