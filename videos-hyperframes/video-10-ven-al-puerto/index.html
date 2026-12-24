@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="es" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <script src="assets/CustomEase.min.js"></script>
+    <style>
+      @font-face { font-family: "Fraunces"; src: url("assets/fonts/fraunces-800.ttf") format("truetype"); font-weight: 800; }
+      @font-face { font-family: "Plus Jakarta Sans"; src: url("assets/fonts/jakarta-500.ttf") format("truetype"); font-weight: 500; }
+      @font-face { font-family: "Plus Jakarta Sans"; src: url("assets/fonts/jakarta-600.ttf") format("truetype"); font-weight: 600; }
+      @font-face { font-family: "Plus Jakarta Sans"; src: url("assets/fonts/jakarta-700.ttf") format("truetype"); font-weight: 700; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #1C1613; }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #1C1613;
+      }
+      #fondo-cam {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        transform-origin: 48% 46%;
+      }
+      #fondo {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1080px;
+        height: 1920px;
+        object-fit: cover;
+        object-position: 46% 48%;
+      }
+      #fondo-grade {
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(180deg, rgba(28, 22, 19, 0.62) 0%, rgba(28, 22, 19, 0.16) 26%, rgba(28, 22, 19, 0.28) 58%, rgba(28, 22, 19, 0.78) 100%),
+          radial-gradient(circle at 48% 46%, rgba(196, 73, 29, 0.16), rgba(28, 22, 19, 0.42) 72%);
+        pointer-events: none;
+      }
+      #halo-a, #halo-b, #halo-c {
+        position: absolute;
+        border-radius: 50%;
+        pointer-events: none;
+      }
+      #halo-a {
+        width: 920px; height: 920px; left: -180px; top: 180px;
+        background: radial-gradient(circle, rgba(196, 73, 29, 0.46) 0%, rgba(196, 73, 29, 0) 68%);
+      }
+      #halo-b {
+        width: 780px; height: 780px; right: -160px; top: 760px;
+        background: radial-gradient(circle, rgba(216, 154, 82, 0.34) 0%, rgba(216, 154, 82, 0) 70%);
+      }
+      #halo-c {
+        width: 640px; height: 640px; left: 220px; bottom: -40px;
+        background: radial-gradient(circle, rgba(196, 73, 29, 0.28) 0%, rgba(28, 22, 19, 0) 72%);
+      }
+      #vignette {
+        position: absolute; inset: 0;
+        background: radial-gradient(circle at 50% 42%, rgba(28, 22, 19, 0) 36%, rgba(28, 22, 19, 0.72) 100%);
+        pointer-events: none;
+      }
+      .spark { position: absolute; border-radius: 50%; pointer-events: none; }
+      #safe {
+        position: absolute;
+        top: 230px; right: 140px; bottom: 350px; left: 70px;
+        perspective: 1000px;
+      }
+      #logo-float {
+        position: absolute;
+        left: 50%;
+        top: 0;
+        width: 312px;
+        margin-left: -156px;
+        transform-style: preserve-3d;
+      }
+      #logo-flash {
+        position: absolute;
+        left: 50%;
+        top: 40px;
+        width: 280px;
+        height: 280px;
+        margin-left: -140px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(250, 243, 232, 0.95) 0%, rgba(216, 154, 82, 0.55) 38%, rgba(196, 73, 29, 0) 72%);
+        pointer-events: none;
+      }
+      #logo {
+        display: block;
+        width: 312px;
+        height: auto;
+      }
+      #shimmer {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(108deg, rgba(250, 243, 232, 0) 36%, rgba(250, 243, 232, 0.15) 46%, rgba(216, 154, 82, 0.95) 50%, rgba(250, 243, 232, 0.2) 54%, rgba(250, 243, 232, 0) 64%);
+        -webkit-mask-image: url("assets/logo-el-puerto.png");
+        mask-image: url("assets/logo-el-puerto.png");
+        -webkit-mask-size: 100% 100%;
+        mask-size: 100% 100%;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        pointer-events: none;
+        opacity: 0;
+      }
+      .beat { position: absolute; inset: 0; }
+      .line {
+        position: absolute;
+        left: 0;
+        right: 0;
+        text-align: center;
+        font-family: "Fraunces", serif;
+        font-weight: 800;
+        color: #FAF3E8;
+        line-height: 1.02;
+        text-shadow: 0 3px 18px rgba(28, 22, 19, 0.86);
+      }
+      .word {
+        display: inline-block;
+        overflow: visible;
+        vertical-align: bottom;
+        padding: 0.04em 0.08em 0.08em;
+      }
+      .word-in { display: inline-block; }
+      #open-kicker {
+        position: absolute;
+        left: 0; right: 0; top: 368px;
+        text-align: center;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-weight: 700;
+        font-size: 28px;
+        letter-spacing: 0.18em;
+        color: #D89A52;
+        text-shadow: 0 2px 16px rgba(28, 22, 19, 0.9);
+      }
+      #open-title { top: 418px; font-size: 86px; }
+      #mid-title { top: 392px; font-size: 78px; }
+      #close-title { top: 500px; font-size: 68px; }
+      .badge {
+        position: absolute;
+        left: 50%;
+        overflow: hidden;
+        border-radius: 999px;
+        background: #C4491D;
+        color: #FAF3E8;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-weight: 700;
+        text-align: center;
+        white-space: nowrap;
+      }
+      .badge-label { position: relative; z-index: 1; }
+      .sweep {
+        position: absolute;
+        top: -20%;
+        left: -40%;
+        width: 42%;
+        height: 140%;
+        background: linear-gradient(105deg, rgba(250, 243, 232, 0) 0%, rgba(250, 243, 232, 0.28) 50%, rgba(250, 243, 232, 0) 100%);
+        transform: skewX(-18deg);
+        pointer-events: none;
+      }
+      #open-badge {
+        top: 640px;
+        margin-left: -168px;
+        width: 336px;
+        padding: 16px 22px;
+        font-size: 28px;
+      }
+      #close-badge {
+        top: 640px;
+        margin-left: -210px;
+        width: 420px;
+        padding: 18px 22px;
+        font-size: 34px;
+      }
+      .card {
+        position: absolute;
+        left: 24px;
+        width: 822px;
+        min-height: 148px;
+        padding: 28px 32px 26px;
+        border-radius: 28px;
+        background: linear-gradient(160deg, rgba(58, 42, 34, 0.94), rgba(28, 22, 19, 0.96));
+        box-shadow: 0 24px 48px rgba(0, 0, 0, 0.28);
+        transform-style: preserve-3d;
+      }
+      .card h2 {
+        font-family: "Fraunces", serif;
+        font-weight: 800;
+        font-size: 46px;
+        color: #FAF3E8;
+        line-height: 1;
+      }
+      .card p {
+        margin-top: 10px;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-weight: 600;
+        font-size: 28px;
+        color: #D89A52;
+      }
+      .edge {
+        position: absolute;
+        left: 28px;
+        right: 28px;
+        height: 3px;
+        background: #D89A52;
+        transform-origin: left center;
+      }
+      .edge-top { top: 0; }
+      .edge-bottom { bottom: 0; transform-origin: right center; }
+      #card-a { top: 560px; }
+      #card-b { top: 760px; }
+      #card-c { top: 960px; }
+      #close-meta {
+        position: absolute;
+        left: 0; right: 0; top: 780px;
+        text-align: center;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-weight: 600;
+        font-size: 32px;
+        line-height: 1.35;
+        color: #FAF3E8;
+        text-shadow: 0 2px 14px rgba(28, 22, 19, 0.9);
+      }
+      #close-handle {
+        position: absolute;
+        left: 0; right: 0; top: 900px;
+        text-align: center;
+        font-family: "Fraunces", serif;
+        font-weight: 800;
+        font-size: 40px;
+        color: #D89A52;
+        text-shadow: 0 2px 16px rgba(28, 22, 19, 0.92);
+      }
+      #arch {
+        position: absolute;
+        left: 70px;
+        top: 1240px;
+        width: 730px;
+        height: 280px;
+        opacity: 0.55;
+        pointer-events: none;
+      }
+      #arch path {
+        fill: none;
+        stroke: #D89A52;
+        stroke-width: 3;
+        stroke-linecap: round;
+      }
+      #wipe {
+        position: absolute;
+        top: 0;
+        left: -280px;
+        width: 220px;
+        height: 1920px;
+        background: linear-gradient(90deg, rgba(216, 154, 82, 0), rgba(216, 154, 82, 0.28), rgba(250, 243, 232, 0.16), rgba(196, 73, 29, 0));
+        pointer-events: none;
+        opacity: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="10"
+      data-fps="30"
+      data-width="1080"
+      data-height="1920"
+    >
+      <div id="fondo-cam">
+        <video id="fondo" class="clip" src="assets/fondo-asador.mp4" muted playsinline data-start="0" data-duration="10" data-media-start="0"></video>
+      </div>
+      <div id="fondo-grade" class="clip" data-start="0" data-duration="10"></div>
+      <div id="halo-a" class="clip" data-start="0" data-duration="10"></div>
+      <div id="halo-b" class="clip" data-start="0" data-duration="10"></div>
+      <div id="halo-c" class="clip" data-start="0" data-duration="10"></div>
+      <div id="sparks-back" class="clip" data-start="0" data-duration="10"></div>
+      <div id="sparks-mid" class="clip" data-start="0" data-duration="10"></div>
+      <div id="sparks-front" class="clip" data-start="0" data-duration="10"></div>
+      <div id="vignette" class="clip" data-start="0" data-duration="10"></div>
+      <svg id="arch" class="clip" data-start="0" data-duration="10" viewBox="0 0 730 280" aria-hidden="true">
+        <path id="arch-path" d="M40 250 C 40 70, 180 24, 365 24 C 550 24, 690 70, 690 250" />
+        <path id="arch-path-2" d="M90 250 C 90 110, 200 68, 365 68 C 530 68, 640 110, 640 250" />
+      </svg>
+      <div id="safe">
+        <div id="logo-flash" class="clip" data-start="0" data-duration="1.1"></div>
+        <div id="logo-float" class="clip" data-start="0" data-duration="10">
+          <img id="logo" src="assets/logo-el-puerto.png" alt="El Puerto, Asadero y Parrilla" />
+          <div id="shimmer"></div>
+        </div>
+
+        <div id="beat-open" class="beat clip" data-start="0.12" data-duration="3.18">
+          <p id="open-kicker">AVILÉS</p>
+          <h1 id="open-title" class="line">
+            <span class="word"><span class="word-in">VEN</span></span><br />
+            <span class="word"><span class="word-in">A EL PUERTO</span></span>
+          </h1>
+          <p id="open-badge" class="badge"><span class="badge-label">POLLOS AL ASADOR</span><span class="sweep"></span></p>
+        </div>
+
+        <div id="beat-mid" class="beat clip" data-start="2.78" data-duration="4.12">
+          <h2 id="mid-title" class="line">
+            <span class="word"><span class="word-in">HOY</span></span><br />
+            <span class="word"><span class="word-in">TE ESPERAMOS</span></span>
+          </h2>
+          <article id="card-a" class="card">
+            <span class="edge edge-top"></span>
+            <h2>Parrilla y asador</h2>
+            <p>Pollos al asador</p>
+            <span class="edge edge-bottom"></span>
+          </article>
+          <article id="card-b" class="card">
+            <span class="edge edge-top"></span>
+            <h2>Plaza Guitarra 2</h2>
+            <p>Avilés · producto local</p>
+            <span class="edge edge-bottom"></span>
+          </article>
+          <article id="card-c" class="card">
+            <span class="edge edge-top"></span>
+            <h2>Cocina a la brasa</h2>
+            <p>Te esperamos hoy</p>
+            <span class="edge edge-bottom"></span>
+          </article>
+        </div>
+
+        <div id="beat-close" class="beat clip" data-start="6.42" data-duration="3.58">
+          <h2 id="close-title" class="line">
+            <span class="word"><span class="word-in">VEN</span></span>
+            <span class="word"><span class="word-in">A</span></span>
+            <span class="word"><span class="word-in">EL</span></span>
+            <span class="word"><span class="word-in">PUERTO</span></span>
+          </h2>
+          <p id="close-badge" class="badge"><span class="badge-label">VEN A EL PUERTO</span><span class="sweep"></span></p>
+          <p id="close-meta">Plaza Guitarra 2 · WA 684 613 851</p>
+          <p id="close-handle">@elpuerto.aviles</p>
+        </div>
+      </div>
+      <div id="wipe" class="clip" data-start="0" data-duration="10"></div>
+      <audio id="bgm" class="clip" src="assets/tavern.wav" data-start="0" data-duration="10" data-track-index="1" data-volume="0.55" data-fade-in="0.2" data-fade-out="0.8"></audio>
+      <audio id="whoosh-mid" class="clip" src="assets/whoosh.mp3" data-start="2.74" data-duration="0.7" data-media-start="0.28" data-track-index="2" data-volume="0.4"></audio>
+      <audio id="whoosh-close" class="clip" src="assets/whoosh.mp3" data-start="6.38" data-duration="0.7" data-media-start="0.28" data-track-index="2" data-volume="0.38"></audio>
+    </div>
+    <script>
+      gsap.registerPlugin(CustomEase);
+      CustomEase.create("brasa", "0.16, 1, 0.3, 1");
+
+      function mountSparks(hostId, count, plane) {
+        const host = document.getElementById(hostId);
+        const colors = ["#D89A52", "#C4491D"];
+        const sparks = [];
+        for (let i = 0; i < count; i += 1) {
+          const spark = document.createElement("span");
+          spark.className = "spark";
+          const size = plane === "back" ? 7 + (i % 3) * 2 : plane === "mid" ? 5 + (i % 4) : 10 + (i % 3) * 3;
+          spark.style.width = size + "px";
+          spark.style.height = size + "px";
+          spark.style.left = (40 + ((i * 97) % 980)) + "px";
+          spark.style.top = (plane === "front" ? 980 : 180) + ((i * 131) % (plane === "front" ? 620 : 1500)) + "px";
+          spark.style.background = colors[i % 2];
+          spark.style.filter = plane === "mid" ? "none" : plane === "back" ? "blur(5px)" : "blur(2.5px)";
+          spark.style.opacity = plane === "back" ? "0.45" : plane === "front" ? "0.8" : "0.95";
+          host.appendChild(spark);
+          sparks.push(spark);
+        }
+        return sparks;
+      }
+
+      const back = mountSparks("sparks-back", 14, "back");
+      const mid = mountSparks("sparks-mid", 16, "mid");
+      const front = mountSparks("sparks-front", 10, "front");
+
+      const tl = gsap.timeline({ paused: true });
+
+      tl.fromTo("#fondo-cam", { scale: 1.04, x: -12 }, { scale: 1.12, x: 16, duration: 10, ease: "none" }, 0);
+      tl.fromTo("#fondo-grade", { opacity: 0.88 }, { opacity: 1, duration: 1.8, yoyo: true, repeat: 4, ease: "sine.inOut" }, 0);
+      tl.fromTo("#halo-a", { x: -40, y: 20, scale: 0.92 }, { x: 70, y: -50, scale: 1.08, duration: 2.4, yoyo: true, repeat: 4, ease: "sine.inOut" }, 0);
+      tl.fromTo("#halo-b", { x: 30, y: -20, scale: 1.04 }, { x: -80, y: 46, scale: 0.9, duration: 2.8, yoyo: true, repeat: 3, ease: "sine.inOut" }, 0);
+      tl.fromTo("#halo-c", { x: -20, y: 10, scale: 0.96 }, { x: 50, y: -36, scale: 1.1, duration: 2.1, yoyo: true, repeat: 4, ease: "sine.inOut" }, 0);
+      tl.fromTo("#vignette", { opacity: 0.82 }, { opacity: 1, duration: 1.6, yoyo: true, repeat: 5, ease: "sine.inOut" }, 0);
+
+      function rise(sparks, distance, duration, drift) {
+        sparks.forEach((spark, i) => {
+          const start = (i % 5) * 0.08;
+          tl.fromTo(spark, { y: 0, x: 0 }, { y: -distance, x: i % 2 === 0 ? drift : -drift, duration: duration, repeat: Math.ceil(10 / duration) - 1, ease: "none" }, start);
+        });
+      }
+      rise(back, 220, 3.4, 16);
+      rise(mid, 420, 2.4, 22);
+      rise(front, 680, 1.7, 30);
+
+      const arch = document.getElementById("arch-path");
+      const arch2 = document.getElementById("arch-path-2");
+      [arch, arch2].forEach((path) => {
+        const length = path.getTotalLength();
+        path.style.strokeDasharray = String(length);
+        path.style.strokeDashoffset = String(length);
+      });
+      tl.to(arch, { strokeDashoffset: 0, duration: 1.4, ease: "brasa" }, 0.15);
+      tl.to(arch2, { strokeDashoffset: 0, duration: 1.5, ease: "brasa" }, 0.35);
+      tl.to("#arch", { y: -16, duration: 2.2, yoyo: true, repeat: 4, ease: "sine.inOut" }, 0.4);
+
+      tl.fromTo("#logo-flash", { opacity: 0, scale: 0.35 }, { opacity: 1, scale: 1.05, duration: 0.28, ease: "power2.out" }, 0.04);
+      tl.to("#logo-flash", { opacity: 0, scale: 1.35, duration: 0.42, ease: "power2.in" }, 0.32);
+      tl.fromTo("#logo-float", { opacity: 0, scale: 0.72, y: 28 }, { opacity: 1, scale: 1, y: 0, duration: 0.62, ease: "brasa" }, 0.06);
+      tl.to("#logo-float", { y: -12, duration: 1.15, yoyo: true, repeat: 7, ease: "sine.inOut" }, 0.72);
+      tl.to("#logo-float", { rotateY: 5, rotateX: -3, duration: 1.7, yoyo: true, repeat: 4, ease: "sine.inOut" }, 0.8);
+      tl.to("#logo-float", { scale: 1.06, duration: 0.7, ease: "brasa" }, 6.7);
+      tl.fromTo("#shimmer", { x: -220, opacity: 0 }, { x: 220, opacity: 1, duration: 0.72, ease: "power1.inOut" }, 7.35);
+      tl.to("#shimmer", { opacity: 0, duration: 0.22, ease: "power1.in" }, 8.05);
+
+      tl.fromTo("#open-kicker", { opacity: 0, y: 18, scale: 1.08 }, { opacity: 1, y: 0, scale: 1, duration: 0.42, ease: "brasa" }, 0.16);
+      tl.fromTo("#open-title .word-in", { clipPath: "inset(0% 0% 100% 0%)", y: 36 }, { clipPath: "inset(0% 0% 0% 0%)", y: 0, duration: 0.5, stagger: 0.1, ease: "brasa" }, 0.28);
+      tl.fromTo("#open-badge", { opacity: 0, y: 24, scale: 0.86 }, { opacity: 1, y: 0, scale: 1, duration: 0.42, ease: "brasa" }, 0.52);
+      tl.to("#open-title", { scale: 1.025, duration: 0.9, yoyo: true, repeat: 2, ease: "sine.inOut" }, 0.9);
+      tl.to("#open-badge", { scale: 1.06, duration: 0.42, yoyo: true, repeat: 4, ease: "sine.inOut" }, 1.05);
+      tl.fromTo("#open-badge .sweep", { x: 0 }, { x: 420, duration: 0.7, repeat: 3, ease: "none" }, 0.7);
+      tl.to("#beat-open", { y: -36, scale: 1.06, opacity: 0, duration: 0.42, ease: "power2.inOut" }, 2.78);
+
+      tl.fromTo("#mid-title .word-in", { clipPath: "inset(0% 0% 100% 0%)", y: 32 }, { clipPath: "inset(0% 0% 0% 0%)", y: 0, duration: 0.48, stagger: 0.1, ease: "brasa" }, 2.86);
+      tl.to("#mid-title", { scale: 1.02, duration: 0.85, yoyo: true, repeat: 3, ease: "sine.inOut" }, 3.4);
+      ["#card-a", "#card-b", "#card-c"].forEach((sel, i) => {
+        const at = 3.02 + i * 0.12;
+        tl.fromTo(sel, { opacity: 0, y: 48, rotateX: 12, rotateY: i === 1 ? -8 : 8, scale: 0.92 }, { opacity: 1, y: 0, rotateX: 0, rotateY: 0, scale: 1, duration: 0.5, ease: "brasa" }, at);
+        tl.fromTo(sel + " .edge", { scaleX: 0 }, { scaleX: 1, duration: 0.55, stagger: 0.08, ease: "brasa" }, at + 0.08);
+        tl.to(sel, { y: i === 1 ? -14 : -10, rotateY: i === 1 ? 4 : -3.5, rotateX: i === 0 ? 3 : -2, duration: 1.25 + i * 0.12, yoyo: true, repeat: 2, ease: "sine.inOut" }, at + 0.55);
+      });
+      tl.to("#beat-mid", { y: -28, opacity: 0, scale: 1.05, duration: 0.36, ease: "power2.inOut" }, 6.42);
+
+      tl.fromTo("#close-title .word-in", { clipPath: "inset(100% 0% 0% 0%)", y: -24 }, { clipPath: "inset(0% 0% 0% 0%)", y: 0, duration: 0.4, stagger: 0.06, ease: "brasa" }, 6.52);
+      tl.fromTo("#close-badge", { opacity: 0, y: 26, scale: 0.84 }, { opacity: 1, y: 0, scale: 1, duration: 0.42, ease: "brasa" }, 6.78);
+      tl.fromTo("#close-meta", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.4, ease: "brasa" }, 6.96);
+      tl.fromTo("#close-handle", { opacity: 0, y: 16, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "brasa" }, 7.12);
+      tl.to("#close-title", { scale: 1.03, duration: 0.8, yoyo: true, repeat: 3, ease: "sine.inOut" }, 7.2);
+      tl.to("#close-badge", { scale: 1.05, duration: 0.4, yoyo: true, repeat: 5, ease: "sine.inOut" }, 7.3);
+      tl.fromTo("#close-badge .sweep", { x: 0 }, { x: 480, duration: 0.68, repeat: 3, ease: "none" }, 6.9);
+      tl.to("#close-handle", { y: -6, duration: 0.7, yoyo: true, repeat: 3, ease: "sine.inOut" }, 7.6);
+
+      tl.fromTo("#wipe", { x: 0, opacity: 0 }, { x: 1360, opacity: 1, duration: 0.46, ease: "power1.inOut" }, 2.74);
+      tl.fromTo("#wipe", { x: 0, opacity: 0 }, { x: 1360, opacity: 1, duration: 0.46, ease: "power1.inOut" }, 6.4);
+      tl.to("#wipe", { opacity: 0, duration: 0.12 }, 6.86);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
