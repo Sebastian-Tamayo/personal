@@ -1,0 +1,54 @@
+<template>
+  <style>
+    @font-face { font-family: "Plus Jakarta Sans"; src: url("assets/fonts/jakarta-600.ttf") format("truetype"); font-weight: 600; }
+    @font-face { font-family: "Plus Jakarta Sans"; src: url("assets/fonts/jakarta-700.ttf") format("truetype"); font-weight: 700; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #1C1613; }
+    #cierre-stage { position: absolute; inset: 0; background: #1C1613; }
+    #cierre-safe { position: absolute; top: 230px; right: 140px; bottom: 350px; left: 70px; }
+    p { margin: 0; }
+    #cierre-frame {
+      position: absolute; left: 145px; top: 0; width: 580px; height: 760px;
+      border: 4px solid #D89A52; border-radius: 28px; overflow: hidden; background: #1C1613;
+    }
+    #cierre-web {
+      position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; object-position: top center;
+    }
+    #cierre-cta {
+      position: absolute; left: 0; top: 792px; width: 870px;
+      padding: 24px 18px; border-radius: 18px; background: #C4491D; color: #FAF3E8; text-align: center;
+      font-family: "Plus Jakarta Sans", sans-serif; font-weight: 700; font-size: 40px;
+    }
+    #cierre-sub {
+      position: absolute; left: 0; top: 910px; width: 870px;
+      font-family: "Plus Jakarta Sans", sans-serif; font-weight: 600; font-size: 28px; line-height: 1.35; color: #FAF3E8; text-align: center;
+    }
+    #cierre-handle {
+      position: absolute; left: 0; top: 1048px; width: 870px; text-align: center;
+      font-family: "Plus Jakarta Sans", sans-serif; font-weight: 700; font-size: 32px; color: #D89A52;
+    }
+  </style>
+  <div id="root" data-composition-id="cierre" data-width="1080" data-height="1920">
+    <div id="cierre-stage">
+      <div id="cierre-safe">
+        <div id="cierre-frame" class="clip" data-start="0.08" data-duration="3.72">
+          <img id="cierre-web" src="assets/web-movil.jpg" alt="Web de El Puerto en el móvil" />
+        </div>
+        <p id="cierre-cta" class="clip" data-start="0.17" data-duration="3.63">ENCARGA TU POLLO</p>
+        <p id="cierre-sub" class="clip" data-start="0.26" data-duration="3.54">Plaza Guitarra 2 · WA 684 613 851 · Envío gratis ≥ 30 €</p>
+        <p id="cierre-handle" class="clip" data-start="0.35" data-duration="3.45">@elpuerto.aviles</p>
+      </div>
+    </div>
+  </div>
+  <script>
+    gsap.registerPlugin(CustomEase);
+    CustomEase.create("brasa", "0.16, 1, 0.3, 1");
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#cierre-stage", { opacity: 0 }, { opacity: 1, duration: 0.22, ease: "power2.inOut" }, 0);
+    tl.fromTo("#cierre-frame", { opacity: 0, y: 20, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.46, ease: "brasa" }, 0.08);
+    tl.fromTo("#cierre-cta", { opacity: 0, y: 20, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.42, ease: "brasa" }, 0.17);
+    tl.fromTo("#cierre-sub", { opacity: 0, y: 20, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.42, ease: "brasa" }, 0.26);
+    tl.fromTo("#cierre-handle", { opacity: 0, y: 20, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.42, ease: "brasa" }, 0.35);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["cierre"] = tl;
+  </script>
+</template>
