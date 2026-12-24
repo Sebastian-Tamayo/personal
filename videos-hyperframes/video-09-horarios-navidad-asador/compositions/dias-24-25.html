@@ -1,0 +1,78 @@
+<template>
+  <style>
+    @font-face { font-family: "Fraunces"; src: url("assets/fonts/fraunces-800.ttf") format("truetype"); font-weight: 800; }
+    @font-face { font-family: "Plus Jakarta Sans"; src: url("assets/fonts/jakarta-600.ttf") format("truetype"); font-weight: 600; }
+    @font-face { font-family: "Plus Jakarta Sans"; src: url("assets/fonts/jakarta-700.ttf") format("truetype"); font-weight: 700; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #1C1613; }
+    #d24-stage { position: absolute; inset: 0; }
+    #d24-cam { position: absolute; inset: 0; transform-origin: 64% 42%; }
+    #d24-photo {
+      position: absolute; left: 0; top: 0; width: 1080px; height: 1920px;
+      object-fit: cover; object-position: 64% 42%;
+      filter: contrast(1.07) saturate(1.12);
+    }
+    #d24-overlay { position: absolute; inset: 0; background: rgba(28, 22, 19, 0.72); }
+    #d24-safe { position: absolute; top: 230px; right: 140px; bottom: 350px; left: 70px; }
+    .chispa {
+      position: absolute; width: 10px; height: 10px; border-radius: 50%;
+      pointer-events: none;
+    }
+    .d24-card {
+      position: absolute; left: 0; width: 870px;
+      padding: 36px 32px; border-radius: 24px;
+      background: #FAF3E8; border: 3px solid #D89A52;
+    }
+    #d24-card-a { top: 280px; }
+    #d24-card-b { top: 620px; }
+    .d24-line {
+      font-family: "Fraunces", serif; font-weight: 800; font-size: 42px;
+      line-height: 1.15; color: #1C1613;
+    }
+  </style>
+  <div id="root" data-composition-id="dias-24-25" data-width="1080" data-height="1920">
+    <div id="d24-stage">
+      <div id="d24-cam">
+        <img id="d24-photo" src="assets/asador-pollos.jpg" alt="Pollos en el asador" />
+      </div>
+      <div id="d24-overlay"></div>
+      <div id="d24-sparks"></div>
+      <div id="d24-safe">
+        <article id="d24-card-a" class="d24-card clip" data-start="0.08" data-duration="3.52">
+          <p class="d24-line">24 DIC · 12:00–17:00</p>
+        </article>
+        <article id="d24-card-b" class="d24-card clip" data-start="0.17" data-duration="3.43">
+          <p class="d24-line">25 DIC · desde 11:00 · cocina 12–17h y 20–23h</p>
+        </article>
+      </div>
+    </div>
+  </div>
+  <script>
+    gsap.registerPlugin(CustomEase);
+    CustomEase.create("brasa", "0.16, 1, 0.3, 1");
+    const sparks = document.getElementById("d24-sparks");
+    const colors = ["#D89A52", "#C4491D"];
+    for (let i = 0; i < 18; i += 1) {
+      const spark = document.createElement("span");
+      spark.className = "chispa";
+      spark.style.left = (80 + ((i * 97) % 840)) + "px";
+      spark.style.top = (420 + ((i * 73) % 980)) + "px";
+      spark.style.background = colors[i % 2];
+      spark.style.width = (10 + (i % 4) * 3) + "px";
+      spark.style.height = spark.style.width;
+      sparks.appendChild(spark);
+    }
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#d24-stage", { opacity: 0 }, { opacity: 1, duration: 0.22, ease: "power2.inOut" }, 0);
+    tl.fromTo("#d24-cam", { scale: 1.12 }, { scale: 1.13, duration: 3.6, ease: "none" }, 0);
+    tl.fromTo("#d24-card-a", { opacity: 0, y: 20, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.46, ease: "brasa" }, 0.08);
+    tl.fromTo("#d24-card-b", { opacity: 0, y: 20, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.46, ease: "brasa" }, 0.17);
+    gsap.utils.toArray(".chispa").forEach((spark, i) => {
+      const delay = 0.12 + (i % 9) * 0.09;
+      tl.fromTo(spark, { opacity: 0, y: 36 }, { opacity: 1, y: -210 - (i % 5) * 28, duration: 2.6, ease: "none" }, delay);
+      tl.to(spark, { opacity: 0, duration: 0.4, ease: "none" }, 3.05);
+    });
+    tl.fromTo("#d24-stage", { opacity: 1 }, { opacity: 0, duration: 0.22, ease: "power2.inOut", immediateRender: false }, 3.38);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["dias-24-25"] = tl;
+  </script>
+</template>

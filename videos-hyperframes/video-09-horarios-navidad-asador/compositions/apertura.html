@@ -1,0 +1,59 @@
+<template>
+  <style>
+    @font-face { font-family: "Fraunces"; src: url("assets/fonts/fraunces-800.ttf") format("truetype"); font-weight: 800; }
+    @font-face { font-family: "Plus Jakarta Sans"; src: url("assets/fonts/jakarta-700.ttf") format("truetype"); font-weight: 700; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #1C1613; }
+    #apertura-stage { position: absolute; inset: 0; }
+    #apertura-cam { position: absolute; inset: 0; transform-origin: 64% 42%; }
+    #apertura-photo {
+      position: absolute; left: 0; top: 0; width: 1080px; height: 1920px;
+      object-fit: cover; object-position: 64% 42%;
+      filter: contrast(1.07) saturate(1.12);
+    }
+    #apertura-grade {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(28,22,19,0.62) 0%, rgba(28,22,19,0.12) 28%, rgba(28,22,19,0.22) 52%, rgba(28,22,19,0.88) 74%, #1C1613 100%);
+    }
+    #apertura-safe { position: absolute; top: 230px; right: 140px; bottom: 350px; left: 70px; }
+    h1, p { margin: 0; }
+    #apertura-escudo {
+      position: absolute; left: 50%; top: 0; width: 168px; height: auto; margin-left: -84px;
+    }
+    #apertura-title {
+      position: absolute; left: 0; right: 0; top: 860px;
+      font-family: "Fraunces", serif; font-weight: 800; font-size: 78px; line-height: 0.92;
+      color: #FAF3E8; text-align: center;
+    }
+    #apertura-chip {
+      position: absolute; left: 0; right: 0; top: 1068px; width: max-content; margin: 0 auto;
+      padding: 16px 28px; border-radius: 999px; background: #C4491D; color: #FAF3E8;
+      font-family: "Plus Jakarta Sans", sans-serif; font-weight: 700; font-size: 30px; letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+  </style>
+  <div id="root" data-composition-id="apertura" data-width="1080" data-height="1920">
+    <div id="apertura-stage">
+      <div id="apertura-cam">
+        <img id="apertura-photo" src="assets/asador-pollos.jpg" alt="Pollos en el asador" />
+      </div>
+      <div id="apertura-grade"></div>
+      <div id="apertura-safe">
+        <img id="apertura-escudo" class="clip" src="assets/escudo-el-puerto.png" alt="Escudo de El Puerto" data-start="0.05" data-duration="3.15" />
+        <h1 id="apertura-title" class="clip" data-start="0.14" data-duration="3.06">HORARIOS<br />ESPECIALES</h1>
+        <p id="apertura-chip" class="clip" data-start="0.23" data-duration="2.97">NAVIDAD Y AÑO NUEVO</p>
+      </div>
+    </div>
+  </div>
+  <script>
+    gsap.registerPlugin(CustomEase);
+    CustomEase.create("brasa", "0.16, 1, 0.3, 1");
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#apertura-cam", { scale: 1.02 }, { scale: 1.12, duration: 3.2, ease: "none" }, 0);
+    tl.fromTo("#apertura-escudo", { opacity: 0, y: 20, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.46, ease: "brasa" }, 0.05);
+    tl.fromTo("#apertura-title", { opacity: 0, y: 20, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.46, ease: "brasa" }, 0.14);
+    tl.fromTo("#apertura-chip", { opacity: 0, y: 20, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.46, ease: "brasa" }, 0.23);
+    tl.fromTo("#apertura-stage", { opacity: 1 }, { opacity: 0, duration: 0.22, ease: "power2.inOut" }, 2.98);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["apertura"] = tl;
+  </script>
+</template>

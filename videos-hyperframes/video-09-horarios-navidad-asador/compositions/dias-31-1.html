@@ -1,0 +1,63 @@
+<template>
+  <style>
+    @font-face { font-family: "Fraunces"; src: url("assets/fonts/fraunces-800.ttf") format("truetype"); font-weight: 800; }
+    @font-face { font-family: "Plus Jakarta Sans"; src: url("assets/fonts/jakarta-600.ttf") format("truetype"); font-weight: 600; }
+    @font-face { font-family: "Plus Jakarta Sans"; src: url("assets/fonts/jakarta-700.ttf") format("truetype"); font-weight: 700; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #1C1613; }
+    #d31-stage { position: absolute; inset: 0; }
+    #d31-cam { position: absolute; inset: 0; transform-origin: 46% 58%; }
+    #d31-photo {
+      position: absolute; left: 0; top: 0; width: 1080px; height: 1920px;
+      object-fit: cover; object-position: 46% 58%;
+    }
+    #d31-overlay { position: absolute; inset: 0; background: rgba(28, 22, 19, 0.74); }
+    #d31-safe { position: absolute; top: 230px; right: 140px; bottom: 350px; left: 70px; }
+    .d31-card {
+      position: absolute; left: 0; width: 870px;
+      padding: 36px 32px; border-radius: 24px;
+      background: #FAF3E8; border: 3px solid #D89A52;
+    }
+    #d31-card-a { top: 220px; }
+    #d31-card-b { top: 540px; }
+    .d31-line {
+      font-family: "Fraunces", serif; font-weight: 800; font-size: 46px;
+      line-height: 1.15; color: #1C1613;
+    }
+    #d31-note {
+      position: absolute; left: 0; top: 880px; width: 870px;
+      padding: 22px 24px; border-radius: 999px;
+      background: #C4491D; color: #FAF3E8; text-align: center;
+      font-family: "Plus Jakarta Sans", sans-serif; font-weight: 700; font-size: 34px;
+    }
+  </style>
+  <div id="root" data-composition-id="dias-31-1" data-width="1080" data-height="1920">
+    <div id="d31-stage">
+      <div id="d31-cam">
+        <img id="d31-photo" src="assets/parrillada-real.jpg" alt="Parrillada de El Puerto" />
+      </div>
+      <div id="d31-overlay"></div>
+      <div id="d31-safe">
+        <article id="d31-card-a" class="d31-card clip" data-start="0.08" data-duration="3.32">
+          <p class="d31-line">31 DIC · 12:00–17:00</p>
+        </article>
+        <article id="d31-card-b" class="d31-card clip" data-start="0.17" data-duration="3.23">
+          <p class="d31-line">1 ENE · Descansamos</p>
+        </article>
+        <p id="d31-note" class="clip" data-start="0.26" data-duration="3.14">Pack Familiar · 30 €</p>
+      </div>
+    </div>
+  </div>
+  <script>
+    gsap.registerPlugin(CustomEase);
+    CustomEase.create("brasa", "0.16, 1, 0.3, 1");
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#d31-stage", { opacity: 0 }, { opacity: 1, duration: 0.22, ease: "power2.inOut" }, 0);
+    tl.fromTo("#d31-cam", { scale: 1.03 }, { scale: 1.12, duration: 3.4, ease: "none" }, 0);
+    tl.fromTo("#d31-card-a", { opacity: 0, y: 20, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.46, ease: "brasa" }, 0.08);
+    tl.fromTo("#d31-card-b", { opacity: 0, y: 20, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.46, ease: "brasa" }, 0.17);
+    tl.fromTo("#d31-note", { opacity: 0, y: 20, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.46, ease: "brasa" }, 0.26);
+    tl.fromTo("#d31-stage", { opacity: 1 }, { opacity: 0, duration: 0.22, ease: "power2.inOut", immediateRender: false }, 3.18);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["dias-31-1"] = tl;
+  </script>
+</template>
