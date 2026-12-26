@@ -1,0 +1,87 @@
+---
+description: Bucle de calidad — cambios quirúrgicos, test focalizado, typecheck/lint/test con reintentos, revisión de git diff y lecciones
+alwaysApply: true
+---
+
+# Quality loop
+
+Aplica este bucle en cada tarea de este repositorio. Hay dos apps independientes; trabaja solo en la app afectada:
+
+- `finanzas-mati-web/` — Finanzas Mati
+- `familia-mati/` — Familia Hellen y Mati
+
+No hay `package.json` en la raíz. Entra siempre al directorio de la app antes de ejecutar comandos.
+
+## Cambios
+
+- Haz cambios quirúrgicos y respeta la arquitectura actual (Vite + React + TypeScript, Zustand, Firebase, PWA).
+- No toques secretos, `.env`, `.env.*` ni claves. Usa `.env.example` solo como plantilla; nunca inventes valores `VITE_FIREBASE_*` ni VAPID.
+- No lances comandos destructivos: `git reset --hard`, `git clean -fd`, `rm -rf`, `npm run migrate:hellen`, deploys, ni escrituras contra Firebase de producción.
+- No instales paquetes ni añadas un framework de tests sin preguntar.
+
+## Tests
+
+- Si tocas lógica nueva o corriges un bug, crea o actualiza al menos un test focalizado de ese módulo. No reescribas código legado que no hayas modificado.
+- Hoy **no hay runner de tests** (`package.json` no tiene script `test`; no existen Vitest, Jest ni Playwright). Hasta que el usuario apruebe instalar uno:
+  - No inventes un comando de test ni finjas que pasó.
+  - El framework más ligero para este stack es **Vitest**. Pregunta antes de instalarlo.
+  - El bucle de verificación usa tipos + lint + build.
+- Cuando Vitest esté configurado, el test focalizado se ejecuta así (ajusta la ruta al archivo real):
+
+```bash
+# Finanzas
+cd finanzas-mati-web
+npx vitest run src/lib/finance.test.ts
+
+# Familia
+cd familia-mati
+npx vitest run src/lib/family.test.ts
+```
+
+Sustituye la ruta por el `*.test.ts` o `*.test.tsx` del módulo afectado. No uses `skip`, `only` ni `todo` para dar la tarea por cerrada.
+
+## Bucle de verificación
+
+Ejecuta en terminal, en la app afectada, este bucle real. Si el cambio toca las dos apps, repítelo en cada una.
+
+```bash
+# Finanzas Mati
+cd finanzas-mati-web
+npx tsc -b --pretty false
+npm run lint
+npm run build
+
+# Familia Hellen y Mati
+cd familia-mati
+npx tsc -b --pretty false
+npm run lint
+npm run build
+```
+
+Comandos reales del proyecto:
+
+| Check | Comando |
+|---|---|
+| Tipos | `npx tsc -b --pretty false` (no hay script `typecheck`; `build` ya incluye `tsc -b`) |
+| Linter | `npm run lint` → `oxlint` |
+| Compilación | `npm run build` → `tsc -b && vite build` |
+| Tests | no configurado |
+
+Reglas del bucle:
+
+- Usa `npx tsc` solo con `node_modules` instalado (`npm ci` en esa app). Sin dependencias locales, npm puede resolver el paquete ajeno `tsc`.
+- Si falta `node_modules`, pregunta antes de instalar.
+- Si un check falla, lee el error, corrige la causa raíz y reintenta el bucle. Máximo **4** intentos. Si sigue fallando, para y reporta el error; no des la tarea por terminada.
+- `npm run build` escribe `dist/` (gitignored). No commitees artefactos de build.
+
+## Revisión antes de responder
+
+- Revisa `git diff` como revisor crítico antes de dar la tarea por terminada.
+- Prohibido borrar tests, usar `skip` o silenciar errores con `@ts-ignore`, `@ts-expect-error` o `any` para salir del paso.
+- No declares éxito si tipos, lint o build (o el test focalizado, cuando exista) no han pasado.
+
+## Lecciones
+
+- Si un error no obvio de este proyecto te hizo fallar en el bucle, anota **una sola línea** en `.cursor/rules/lessons.mdc`.
+- Formato: `- YYYY-MM-DD — app — síntoma — causa y arreglo.`
+- No dupliques una lección que ya esté escrita.
