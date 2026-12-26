@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="es" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <script src="assets/CustomEase.min.js"></script>
+    <style>
+      @font-face { font-family: "Fraunces"; src: url("assets/fonts/fraunces-800.ttf") format("truetype"); font-weight: 800; }
+      @font-face { font-family: "Plus Jakarta Sans"; src: url("assets/fonts/jakarta-500.ttf") format("truetype"); font-weight: 500; }
+      @font-face { font-family: "Plus Jakarta Sans"; src: url("assets/fonts/jakarta-600.ttf") format("truetype"); font-weight: 600; }
+      @font-face { font-family: "Plus Jakarta Sans"; src: url("assets/fonts/jakarta-700.ttf") format("truetype"); font-weight: 700; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #1C1613; }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #1C1613;
+      }
+      #halo-brasa, #halo-oro {
+        position: absolute;
+        border-radius: 50%;
+        pointer-events: none;
+      }
+      #halo-brasa {
+        width: 860px; height: 860px; left: -160px; top: 220px;
+        background: radial-gradient(circle, rgba(196, 73, 29, 0.22) 0%, rgba(196, 73, 29, 0) 68%);
+      }
+      #halo-oro {
+        width: 740px; height: 740px; right: -140px; top: 820px;
+        background: radial-gradient(circle, rgba(216, 154, 82, 0.14) 0%, rgba(216, 154, 82, 0) 70%);
+      }
+      .spark { position: absolute; border-radius: 50%; pointer-events: none; }
+      #safe {
+        position: absolute;
+        top: 230px; right: 140px; bottom: 350px; left: 70px;
+        perspective: 1000px;
+      }
+      #logo-stage {
+        position: absolute;
+        left: 50%;
+        top: 36px;
+        width: 340px;
+        height: 384px;
+        margin-left: -170px;
+        transform-style: preserve-3d;
+      }
+      #logo-float {
+        position: relative;
+        width: 340px;
+        transform-style: preserve-3d;
+      }
+      #ring {
+        position: absolute;
+        left: -46px;
+        top: -28px;
+        width: 432px;
+        height: 460px;
+        overflow: visible;
+        pointer-events: none;
+        z-index: 2;
+      }
+      #ring circle {
+        fill: none;
+        stroke: #D89A52;
+        stroke-width: 7;
+        stroke-linecap: round;
+      }
+      #logo-glow {
+        position: absolute;
+        left: 30px;
+        top: 42px;
+        width: 280px;
+        height: 280px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(216, 154, 82, 0.42) 0%, rgba(196, 73, 29, 0.12) 46%, rgba(28, 22, 19, 0) 72%);
+        pointer-events: none;
+      }
+      #escudo { display: block; width: 340px; height: auto; position: relative; }
+      #shimmer {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(108deg, rgba(250, 243, 232, 0) 36%, rgba(250, 243, 232, 0.16) 46%, rgba(216, 154, 82, 0.92) 50%, rgba(250, 243, 232, 0.18) 54%, rgba(250, 243, 232, 0) 64%);
+        -webkit-mask-image: url("assets/escudo-el-puerto.png");
+        mask-image: url("assets/escudo-el-puerto.png");
+        -webkit-mask-size: 100% auto;
+        mask-size: 100% auto;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        pointer-events: none;
+        opacity: 0;
+      }
+      .beat { position: absolute; inset: 0; }
+      .line {
+        position: absolute;
+        left: 0; right: 0;
+        text-align: center;
+        font-family: "Fraunces", serif;
+        font-weight: 800;
+        color: #FAF3E8;
+        line-height: 1.02;
+        text-shadow: 0 3px 18px rgba(28, 22, 19, 0.86);
+      }
+      .word { display: block; }
+      .word-in { display: inline-block; }
+      #hook-title { top: 470px; font-size: 72px; }
+      #menu-title { top: 348px; font-size: 44px; }
+      #book-title { top: 292px; font-size: 48px; }
+      .chip, .cta {
+        position: absolute;
+        left: 50%;
+        overflow: hidden;
+        border-radius: 999px;
+        background: #C4491D;
+        color: #FAF3E8;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-weight: 700;
+        text-align: center;
+        white-space: nowrap;
+      }
+      .chip-label, .cta-label { position: relative; z-index: 1; }
+      .sweep {
+        position: absolute;
+        top: -30%;
+        left: -46%;
+        width: 38%;
+        height: 160%;
+        background: linear-gradient(105deg, rgba(250, 243, 232, 0) 0%, rgba(216, 154, 82, 0.72) 50%, rgba(250, 243, 232, 0) 100%);
+        transform: skewX(-18deg);
+        pointer-events: none;
+      }
+      #hook-chip {
+        top: 760px;
+        width: 520px;
+        margin-left: -260px;
+        padding: 16px 22px;
+        font-size: 28px;
+      }
+      .card {
+        position: absolute;
+        left: 28px;
+        width: 814px;
+        padding: 26px 28px 24px;
+        border-radius: 26px;
+        background: #1C1613;
+        border: 2px solid #D89A52;
+        box-shadow: 0 22px 42px rgba(0, 0, 0, 0.34);
+        transform-style: preserve-3d;
+        overflow: hidden;
+      }
+      .card p {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-weight: 700;
+        font-size: 30px;
+        line-height: 1.25;
+        color: #FAF3E8;
+      }
+      .card .sweep { opacity: 0.85; }
+      #card-a { top: 470px; }
+      #card-b { top: 650px; }
+      #card-c { top: 830px; }
+      #ticket {
+        position: absolute;
+        left: 36px;
+        top: 430px;
+        width: 798px;
+        padding: 34px 32px 28px;
+        border-radius: 32px;
+        background: #FAF3E8;
+        color: #1C1613;
+        box-shadow: 0 28px 60px rgba(196, 73, 29, 0.28), 0 18px 36px rgba(0, 0, 0, 0.38);
+        transform-style: preserve-3d;
+      }
+      .pick {
+        position: relative;
+        margin-top: 18px;
+        padding: 26px 24px;
+        border-radius: 20px;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-weight: 700;
+        font-size: 32px;
+        text-align: center;
+        overflow: hidden;
+      }
+      #pick-people { background: #C4491D; color: #FAF3E8; }
+      #pick-time { background: #1C1613; color: #FAF3E8; border: 2px solid #D89A52; }
+      #pick-wa {
+        margin-top: 18px;
+        padding: 20px 18px;
+        border-radius: 18px;
+        background: #1C1613;
+        color: #D89A52;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-weight: 700;
+        font-size: 28px;
+        text-align: center;
+        overflow: hidden;
+        position: relative;
+      }
+      #cta {
+        top: 560px;
+        width: 760px;
+        margin-left: -380px;
+        padding: 28px 24px;
+        font-size: 52px;
+        border-radius: 28px;
+      }
+      #close-lines {
+        position: absolute;
+        left: 0; right: 0;
+        top: 760px;
+        text-align: center;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-weight: 600;
+        font-size: 28px;
+        line-height: 1.45;
+        color: #FAF3E8;
+      }
+      #close-lines span { display: block; }
+      #close-lines .gold { color: #D89A52; font-weight: 700; }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="13"
+      data-fps="30"
+      data-width="1080"
+      data-height="1920"
+    >
+      <div id="halo-brasa" class="clip" data-start="0" data-duration="13"></div>
+      <div id="halo-oro" class="clip" data-start="0" data-duration="13"></div>
+      <div id="sparks-back" class="clip" data-start="0" data-duration="13"></div>
+      <div id="sparks-mid" class="clip" data-start="0" data-duration="13"></div>
+      <div id="sparks-front" class="clip" data-start="0" data-duration="13"></div>
+      <div id="safe">
+        <div id="logo-stage" class="clip" data-start="0" data-duration="13">
+          <div id="logo-float">
+            <div id="logo-glow"></div>
+            <svg id="ring" viewBox="0 0 376 420" aria-hidden="true">
+              <circle id="ring-path" cx="216" cy="230" r="196" />
+            </svg>
+            <img id="escudo" src="assets/escudo-el-puerto.png" alt="El Puerto, Asadero y Parrilla" />
+            <div id="shimmer"></div>
+          </div>
+        </div>
+
+        <div id="beat-hook" class="beat clip" data-start="0.18" data-duration="2.62">
+          <h1 id="hook-title" class="line">
+            <span class="word"><span class="word-in">HAY PLANES QUE</span></span>
+            <span class="word"><span class="word-in">PIDEN BRASA</span></span>
+          </h1>
+          <p id="hook-chip" class="chip"><span class="chip-label">MESAS ABIERTAS · AVILÉS</span><span class="sweep"></span></p>
+        </div>
+
+        <div id="beat-menu" class="beat clip" data-start="2.4" data-duration="3.8">
+          <h2 id="menu-title" class="line"><span class="word"><span class="word-in">PARA COMPARTIR EN SALA</span></span></h2>
+          <article id="card-a" class="card"><p>Parrillada Mixta · 2p 25 € · 4p 50 €</p><span class="sweep"></span></article>
+          <article id="card-b" class="card"><p>Cachopo Cecina y Queso · 25 €</p><span class="sweep"></span></article>
+          <article id="card-c" class="card"><p>Pulpo a la Gallega · 15 € + Sidra · 4 €</p><span class="sweep"></span></article>
+        </div>
+
+        <div id="beat-book" class="beat clip" data-start="5.8" data-duration="3.6">
+          <h2 id="book-title" class="line"><span class="word"><span class="word-in">RESERVA EN 15 SEGUNDOS</span></span></h2>
+          <div id="ticket">
+            <p id="pick-people" class="pick">4 COMENSALES<span class="sweep"></span></p>
+            <p id="pick-time" class="pick">VIERNES / SÁBADO · 21:30<span class="sweep"></span></p>
+            <p id="pick-wa">SOLICITUD DIRECTA A WHATSAPP ✓<span class="sweep"></span></p>
+          </div>
+        </div>
+
+        <div id="beat-close" class="beat clip" data-start="9.0" data-duration="4.0">
+          <p id="cta" class="cta"><span class="cta-label">RESERVA TU MESA</span><span class="sweep"></span></p>
+          <p id="close-lines">
+            <span>elpuerto-aviles.vercel.app</span>
+            <span class="gold">WhatsApp 684 613 851 · Tel. 985 091 293</span>
+            <span>Plaza Guitarra 2, Avilés · @elpuerto.aviles</span>
+          </p>
+        </div>
+      </div>
+    </div>
+    <script>
+      gsap.registerPlugin(CustomEase);
+      CustomEase.create("brasa", "0.16, 1, 0.3, 1");
+
+      function mountSparks(hostId, count, plane) {
+        const host = document.getElementById(hostId);
+        const colors = ["#D89A52", "#C4491D"];
+        const sparks = [];
+        for (let i = 0; i < count; i += 1) {
+          const spark = document.createElement("span");
+          spark.className = "spark";
+          const size = plane === "back" ? 8 + (i % 3) * 2 : plane === "mid" ? 5 + (i % 3) : 11 + (i % 3) * 2;
+          spark.style.width = size + "px";
+          spark.style.height = size + "px";
+          spark.style.left = (36 + ((i * 97) % 980)) + "px";
+          spark.style.top = (plane === "front" ? 1040 : 160) + ((i * 149) % (plane === "front" ? 620 : 1560)) + "px";
+          spark.style.background = colors[i % 2];
+          spark.style.filter = plane === "front" ? "blur(3px)" : plane === "back" ? "blur(5px)" : "none";
+          spark.style.opacity = plane === "back" ? "0.42" : plane === "front" ? "0.78" : "0.95";
+          host.appendChild(spark);
+          sparks.push(spark);
+        }
+        return sparks;
+      }
+
+      const back = mountSparks("sparks-back", 8, "back");
+      const mid = mountSparks("sparks-mid", 8, "mid");
+      const front = mountSparks("sparks-front", 6, "front");
+
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#halo-brasa", { x: -36, y: 18, scale: 0.94 }, { x: 64, y: -42, scale: 1.08, duration: 2.6, yoyo: true, repeat: 4, ease: "sine.inOut" }, 0);
+      tl.fromTo("#halo-oro", { x: 28, y: -16, scale: 1.02 }, { x: -70, y: 40, scale: 0.92, duration: 3.1, yoyo: true, repeat: 3, ease: "sine.inOut" }, 0);
+
+      function rise(sparks, distance, duration, drift) {
+        sparks.forEach((spark, i) => {
+          tl.fromTo(spark, { y: 0, x: 0 }, { y: -distance, x: i % 2 === 0 ? drift : -drift, duration: duration, repeat: Math.floor(13 / duration), ease: "none" }, (i % 4) * 0.07);
+        });
+      }
+      rise(back, 180, 3.2, 14);
+      rise(mid, 360, 2.4, 20);
+      rise(front, 620, 1.8, 28);
+
+      const ring = document.getElementById("ring-path");
+      const ringLength = ring.getTotalLength();
+      ring.style.strokeDasharray = String(ringLength);
+      ring.style.strokeDashoffset = String(ringLength);
+      tl.to(ring, { strokeDashoffset: 0, duration: 1.15, ease: "brasa" }, 0.08);
+      tl.fromTo("#logo-glow", { opacity: 0.25, scale: 0.86 }, { opacity: 1, scale: 1.08, duration: 0.7, yoyo: true, repeat: 3, ease: "sine.inOut" }, 0.1);
+      tl.fromTo("#logo-stage", { opacity: 0, scale: 0.74, y: 26 }, { opacity: 1, scale: 1, y: 0, duration: 0.62, ease: "brasa" }, 0.04);
+      tl.to("#logo-float", { y: -12, duration: 1.15, yoyo: true, repeat: 10, ease: "sine.inOut" }, 0.7);
+      tl.to("#logo-float", { rotateY: 4.5, rotateX: -2.5, duration: 1.8, yoyo: true, repeat: 6, ease: "sine.inOut" }, 0.8);
+
+      tl.fromTo("#hook-title .word-in", { clipPath: "inset(0% 0% 100% 0%)", y: 24 }, { clipPath: "inset(0% 0% 0% 0%)", y: 0, duration: 0.48, stagger: 0.1, ease: "brasa" }, 0.28);
+      tl.fromTo("#hook-chip", { opacity: 0, y: 22, scale: 0.86 }, { opacity: 1, y: 0, scale: 1, duration: 0.42, ease: "brasa" }, 0.62);
+      tl.to("#hook-title", { scale: 1.025, duration: 0.8, yoyo: true, repeat: 2, ease: "sine.inOut" }, 0.9);
+      tl.to("#hook-chip", { scale: 1.05, duration: 0.4, yoyo: true, repeat: 4, ease: "sine.inOut" }, 1.1);
+      tl.fromTo("#hook-chip .sweep", { x: 0 }, { x: 640, duration: 0.7, repeat: 2, ease: "none" }, 0.8);
+      tl.to("#beat-hook", { y: -28, opacity: 0, scale: 1.04, duration: 0.4, ease: "power2.inOut" }, 2.4);
+      tl.to("#ring", { opacity: 0, duration: 0.35, ease: "power1.inOut" }, 2.4);
+
+      tl.to("#logo-stage", { y: -36, scale: 0.62, duration: 0.55, ease: "brasa" }, 2.4);
+      tl.fromTo("#menu-title .word-in", { clipPath: "inset(0% 0% 100% 0%)", y: 24 }, { clipPath: "inset(0% 0% 0% 0%)", y: 0, duration: 0.46, ease: "brasa" }, 2.52);
+      tl.to("#menu-title", { scale: 1.02, duration: 0.75, yoyo: true, repeat: 3, ease: "sine.inOut" }, 3.1);
+      ["#card-a", "#card-b", "#card-c"].forEach((sel, i) => {
+        const at = 2.72 + i * 0.11;
+        tl.fromTo(sel, { opacity: 0, y: 42, rotateX: 14, rotateY: i === 1 ? -10 : 10, scale: 0.9 }, { opacity: 1, y: 0, rotateX: 0, rotateY: 0, scale: 1, duration: 0.48, ease: "brasa" }, at);
+        tl.fromTo(sel + " .sweep", { x: 0 }, { x: 980, duration: 0.8, repeat: 3, ease: "none" }, at + 0.2);
+        tl.to(sel, { y: i === 1 ? -12 : -9, rotateY: i === 1 ? 3.5 : -3, rotateX: i === 0 ? 2.5 : -2, duration: 1.15 + i * 0.1, yoyo: true, repeat: 2, ease: "sine.inOut" }, at + 0.5);
+      });
+      tl.to(["#card-a", "#card-b", "#card-c"], { y: 80, scale: 0.72, opacity: 0, duration: 0.4, stagger: 0.04, ease: "power2.inOut" }, 5.8);
+      tl.to("#beat-menu", { opacity: 0, duration: 0.4, ease: "power2.inOut" }, 5.8);
+
+      tl.fromTo("#book-title .word-in", { clipPath: "inset(0% 0% 100% 0%)", y: 24 }, { clipPath: "inset(0% 0% 0% 0%)", y: 0, duration: 0.44, ease: "brasa" }, 5.92);
+      tl.fromTo("#ticket", { opacity: 0, y: 70, scale: 0.78, rotateX: 16 }, { opacity: 1, y: 0, scale: 1, rotateX: 0, duration: 0.5, ease: "brasa" }, 5.86);
+      tl.to("#ticket", { y: -8, rotateY: 3, rotateX: -2, duration: 1.2, yoyo: true, repeat: 2, ease: "sine.inOut" }, 6.4);
+      tl.fromTo("#pick-people", { scale: 0.92, opacity: 0.35 }, { scale: 1, opacity: 1, duration: 0.28, ease: "brasa" }, 6.3);
+      tl.to("#pick-people", { scale: 1.045, duration: 0.16, yoyo: true, repeat: 1, ease: "power2.out" }, 6.3);
+      tl.fromTo("#pick-time", { scale: 0.92, opacity: 0.35 }, { scale: 1, opacity: 1, duration: 0.28, ease: "brasa" }, 7.0);
+      tl.to("#pick-time", { scale: 1.045, duration: 0.16, yoyo: true, repeat: 1, ease: "power2.out" }, 7.0);
+      tl.fromTo("#pick-wa", { scale: 0.94, opacity: 0.3 }, { scale: 1, opacity: 1, duration: 0.28, ease: "brasa" }, 7.7);
+      tl.to("#pick-wa", { scale: 1.04, duration: 0.16, yoyo: true, repeat: 1, ease: "power2.out" }, 7.7);
+      tl.fromTo("#pick-people .sweep, #pick-time .sweep, #pick-wa .sweep", { x: 0 }, { x: 900, duration: 0.7, stagger: 0.7, ease: "none" }, 6.35);
+      tl.to("#ticket", { scale: 0.62, y: -40, opacity: 0, duration: 0.42, ease: "power2.inOut" }, 9.0);
+      tl.to("#beat-book", { opacity: 0, duration: 0.4, ease: "power2.inOut" }, 9.0);
+
+      tl.to("#logo-stage", { y: -8, scale: 1, duration: 0.55, ease: "brasa" }, 9.0);
+      tl.fromTo("#shimmer", { x: -240, opacity: 0 }, { x: 240, opacity: 1, duration: 0.7, ease: "power1.inOut" }, 9.35);
+      tl.to("#shimmer", { opacity: 0, duration: 0.2, ease: "power1.in" }, 10.05);
+      tl.fromTo("#cta", { opacity: 0, y: 28, scale: 0.86 }, { opacity: 1, y: 0, scale: 1, duration: 0.46, ease: "brasa" }, 9.18);
+      tl.to("#cta", { scale: 1.04, duration: 0.46, yoyo: true, repeat: 7, ease: "sine.inOut" }, 9.7);
+      tl.fromTo("#cta .sweep", { x: 0 }, { x: 920, duration: 0.85, repeat: 4, ease: "none" }, 9.3);
+      tl.fromTo("#close-lines span", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.38, stagger: 0.08, ease: "brasa" }, 9.42);
+      tl.to("#close-lines", { y: -6, duration: 0.7, yoyo: true, repeat: 4, ease: "sine.inOut" }, 10.0);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
