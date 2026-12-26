@@ -1,0 +1,10 @@
+---
+description: Lecciones no obvias del bucle de calidad; una línea por fallo
+alwaysApply: true
+---
+
+# Lessons
+
+Una línea por fallo no obvio que haya roto el bucle de verificación. No dupliques entradas.
+
+- 2026-12-26 — repo — `npx tsc` sin `node_modules` — npm resolvió el paquete ajeno `tsc@2.0.4`; instalar con `npm ci` en la app y usar el TypeScript local.
