@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="es" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <script src="assets/CustomEase.min.js"></script>
+    <style>
+      @font-face { font-family: "Fraunces"; src: url("assets/fonts/fraunces-800.ttf") format("truetype"); font-weight: 800; }
+      @font-face { font-family: "Plus Jakarta Sans"; src: url("assets/fonts/jakarta-500.ttf") format("truetype"); font-weight: 500; }
+      @font-face { font-family: "Plus Jakarta Sans"; src: url("assets/fonts/jakarta-600.ttf") format("truetype"); font-weight: 600; }
+      @font-face { font-family: "Plus Jakarta Sans"; src: url("assets/fonts/jakarta-700.ttf") format("truetype"); font-weight: 700; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #1C1613; }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #1C1613;
+        perspective: 1000px;
+      }
+      .shot {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        transform-style: preserve-3d;
+      }
+      .shot img {
+        position: absolute;
+        left: 0; top: 0;
+        width: 1080px;
+        height: 1920px;
+        object-fit: cover;
+        filter: contrast(1.07) saturate(1.12);
+      }
+      #img-bandeja { object-position: 50% 42%; transform-origin: 50% 42%; }
+      #img-detalle { object-position: 45% 55%; transform-origin: 45% 55%; }
+      .light {
+        position: absolute;
+        width: 720px;
+        height: 720px;
+        border-radius: 50%;
+        pointer-events: none;
+        mix-blend-mode: screen;
+      }
+      #light-bandeja {
+        left: -80px; top: 280px;
+        background: radial-gradient(circle, rgba(216, 154, 82, 0.34) 0%, rgba(196, 73, 29, 0.12) 42%, rgba(28, 22, 19, 0) 70%);
+      }
+      #light-detalle {
+        right: -60px; top: 520px;
+        background: radial-gradient(circle, rgba(250, 243, 232, 0.28) 0%, rgba(216, 154, 82, 0.16) 40%, rgba(28, 22, 19, 0) 72%);
+      }
+      .steam {
+        position: absolute;
+        left: 18%;
+        width: 64%;
+        height: 280px;
+        border-radius: 50%;
+        background: radial-gradient(ellipse, rgba(250, 243, 232, 0.22) 0%, rgba(250, 243, 232, 0) 72%);
+        filter: blur(8px);
+        pointer-events: none;
+      }
+      #steam-bandeja { top: 760px; }
+      #steam-detalle { top: 680px; }
+      #veil-top, #veil-bottom {
+        position: absolute;
+        left: 0; right: 0;
+        pointer-events: none;
+      }
+      #veil-top {
+        top: 0; height: 620px;
+        background: linear-gradient(180deg, rgba(28, 22, 19, 0.88) 0%, rgba(28, 22, 19, 0.28) 58%, rgba(28, 22, 19, 0) 100%);
+      }
+      #veil-bottom {
+        bottom: 0; height: 760px;
+        background: linear-gradient(0deg, #1C1613 0%, rgba(28, 22, 19, 0.78) 46%, rgba(28, 22, 19, 0) 100%);
+      }
+      #halo-brasa, #halo-oro {
+        position: absolute;
+        border-radius: 50%;
+        pointer-events: none;
+      }
+      #halo-brasa {
+        width: 780px; height: 780px; left: -180px; top: 240px;
+        background: radial-gradient(circle, rgba(196, 73, 29, 0.28) 0%, rgba(196, 73, 29, 0) 68%);
+      }
+      #halo-oro {
+        width: 680px; height: 680px; right: -140px; bottom: 180px;
+        background: radial-gradient(circle, rgba(216, 154, 82, 0.2) 0%, rgba(216, 154, 82, 0) 70%);
+      }
+      .spark { position: absolute; border-radius: 50%; pointer-events: none; }
+      #safe {
+        position: absolute;
+        top: 230px; right: 140px; bottom: 350px; left: 70px;
+        perspective: 1000px;
+      }
+      #logo-stage {
+        position: absolute;
+        left: 50%;
+        top: 0;
+        width: 250px;
+        margin-left: -125px;
+        transform-style: preserve-3d;
+      }
+      #logo-glow {
+        position: absolute;
+        left: -20px; top: -10px;
+        width: 290px; height: 290px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(216, 154, 82, 0.46) 0%, rgba(196, 73, 29, 0.1) 48%, rgba(28, 22, 19, 0) 72%);
+        pointer-events: none;
+      }
+      #escudo { display: block; width: 250px; height: auto; position: relative; }
+      #shimmer {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(108deg, rgba(250, 243, 232, 0) 36%, rgba(216, 154, 82, 0.9) 50%, rgba(250, 243, 232, 0) 64%);
+        -webkit-mask-image: url("assets/escudo-el-puerto.png");
+        mask-image: url("assets/escudo-el-puerto.png");
+        -webkit-mask-size: 100% auto;
+        mask-size: 100% auto;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        opacity: 0;
+        pointer-events: none;
+      }
+      .beat { position: absolute; inset: 0; }
+      .line {
+        position: absolute;
+        left: 0; right: 0;
+        text-align: center;
+        font-family: "Fraunces", serif;
+        font-weight: 800;
+        color: #FAF3E8;
+        line-height: 1.02;
+        text-shadow: 0 3px 18px rgba(28, 22, 19, 0.9);
+      }
+      .word { display: block; }
+      .word-in { display: inline-block; }
+      #hook-title { top: 760px; font-size: 68px; }
+      #price-title { top: 292px; font-size: 52px; }
+      #room-title { top: 292px; font-size: 52px; }
+      .badge, .cta {
+        position: absolute;
+        left: 50%;
+        overflow: hidden;
+        background: #C4491D;
+        color: #FAF3E8;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-weight: 700;
+        text-align: center;
+        white-space: nowrap;
+      }
+      .badge { border-radius: 999px; }
+      .cta { border-radius: 28px; }
+      .badge > .label, .cta > .label, .card > p { position: relative; z-index: 2; }
+      .sweep {
+        position: absolute;
+        top: -30%;
+        left: -46%;
+        width: 38%;
+        height: 160%;
+        z-index: 1;
+        background: linear-gradient(105deg, rgba(250, 243, 232, 0) 0%, rgba(216, 154, 82, 0.45) 50%, rgba(250, 243, 232, 0) 100%);
+        transform: skewX(-18deg);
+        pointer-events: none;
+      }
+      #hook-badge {
+        top: 980px;
+        width: 640px;
+        margin-left: -320px;
+        padding: 16px 22px;
+        font-size: 28px;
+      }
+      .card {
+        position: absolute;
+        left: 24px;
+        width: 822px;
+        padding: 26px 28px;
+        border-radius: 26px;
+        background: #1C1613;
+        border: 2px solid #D89A52;
+        transform-style: preserve-3d;
+        overflow: hidden;
+      }
+      .card p {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-weight: 700;
+        font-size: 32px;
+        color: #FAF3E8;
+      }
+      #card-a { top: 430px; }
+      #card-b { top: 590px; }
+      #ship {
+        display: inline-block;
+        margin-left: 12px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        background: #C4491D;
+        color: #FAF3E8;
+        font-size: 28px;
+        vertical-align: middle;
+      }
+      #ribbon {
+        position: absolute;
+        left: 0; right: 0;
+        top: 790px;
+        padding: 18px 22px;
+        border-radius: 22px;
+        background: #FAF3E8;
+        color: #1C1613;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-weight: 600;
+        font-size: 28px;
+        line-height: 1.35;
+        text-align: center;
+      }
+      #windows {
+        position: absolute;
+        inset: 0;
+        perspective: 1000px;
+      }
+      .window {
+        position: absolute;
+        overflow: hidden;
+        border: 3px solid #D89A52;
+        border-radius: 28px;
+        transform-style: preserve-3d;
+        box-shadow: 0 24px 48px rgba(0, 0, 0, 0.38);
+      }
+      .window img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: contrast(1.07) saturate(1.12);
+      }
+      #win-bandeja { left: 0; top: 400px; width: 500px; height: 420px; }
+      #win-detalle { left: 370px; top: 560px; width: 500px; height: 420px; }
+      #win-bandeja img { object-position: 50% 42%; }
+      #win-detalle img { object-position: 45% 55%; }
+      .room-chip {
+        position: absolute;
+        left: 40px;
+        width: 790px;
+        padding: 18px 22px;
+        border-radius: 999px;
+        background: #FAF3E8;
+        color: #1C1613;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-weight: 700;
+        font-size: 28px;
+        text-align: center;
+      }
+      #chip-a { top: 1020px; }
+      #chip-b { top: 1110px; }
+      #chip-c { top: 1200px; }
+      #close-veil {
+        position: absolute;
+        inset: 0;
+        background: rgba(28, 22, 19, 0.86);
+        pointer-events: none;
+      }
+      #cta {
+        top: 520px;
+        width: 820px;
+        margin-left: -410px;
+        padding: 28px 18px;
+        font-size: 40px;
+      }
+      #close-card {
+        position: absolute;
+        left: 20px;
+        top: 700px;
+        width: 830px;
+        padding: 26px 22px;
+        border-radius: 26px;
+        background: #1C1613;
+        border: 2px solid #D89A52;
+        text-align: center;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-weight: 600;
+        font-size: 28px;
+        line-height: 1.45;
+        color: #FAF3E8;
+      }
+      #close-card .gold { color: #D89A52; font-weight: 700; }
+      #close-card span { display: block; }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="13.5"
+      data-fps="30"
+      data-width="1080"
+      data-height="1920"
+    >
+      <div id="shot-bandeja" class="shot clip" data-start="0" data-duration="6.45">
+        <img id="img-bandeja" src="assets/parrillada-bandeja.jpg" alt="Parrillada de El Puerto" />
+        <div id="light-bandeja" class="light"></div>
+        <div id="steam-bandeja" class="steam"></div>
+      </div>
+      <div id="shot-detalle" class="shot clip" data-start="2.55" data-duration="3.9">
+        <img id="img-detalle" src="assets/parrillada-detalle.jpg" alt="Detalle de la parrillada" />
+        <div id="light-detalle" class="light"></div>
+        <div id="steam-detalle" class="steam"></div>
+      </div>
+      <div id="veil-top" class="clip" data-start="0" data-duration="13.5"></div>
+      <div id="veil-bottom" class="clip" data-start="0" data-duration="13.5"></div>
+      <div id="halo-brasa" class="clip" data-start="0" data-duration="13.5"></div>
+      <div id="halo-oro" class="clip" data-start="0" data-duration="13.5"></div>
+      <div id="sparks-back" class="clip" data-start="0" data-duration="13.5"></div>
+      <div id="sparks-mid" class="clip" data-start="0" data-duration="13.5"></div>
+      <div id="sparks-front" class="clip" data-start="0" data-duration="13.5"></div>
+      <div id="close-veil" class="clip" data-start="9.15" data-duration="4.35"></div>
+      <div id="safe">
+        <div id="logo-stage" class="clip" data-start="0" data-duration="13.5">
+          <div id="logo-float">
+            <div id="logo-glow"></div>
+            <img id="escudo" src="assets/escudo-el-puerto.png" alt="El Puerto, Asadero y Parrilla" />
+            <div id="shimmer"></div>
+          </div>
+        </div>
+
+        <div id="beat-hook" class="beat clip" data-start="0.12" data-duration="2.88">
+          <h1 id="hook-title" class="line">
+            <span class="word"><span class="word-in">EL SABOR DE LA BRASA</span></span>
+            <span class="word"><span class="word-in">EN AVILÉS</span></span>
+          </h1>
+          <p id="hook-badge" class="badge"><span class="label">PLAZA GUITARRA 2 · YA ABIERTO</span><span class="sweep"></span></p>
+        </div>
+
+        <div id="beat-price" class="beat clip" data-start="2.55" data-duration="3.9">
+          <h2 id="price-title" class="line"><span class="word"><span class="word-in">PARRILLADAS DE LA CASA</span></span></h2>
+          <article id="card-a" class="card"><p>Mixta 2 personas · 25 €</p><span class="sweep"></span></article>
+          <article id="card-b" class="card"><p>Mixta 4 personas · 50 € <span id="ship">ENVÍO GRATIS</span></p><span class="sweep"></span></article>
+          <p id="ribbon">Ternera · Costilla · Cerdo · Lacón · Pollo · Chorizo · Morcilla (con patatas y ensalada)</p>
+        </div>
+
+        <div id="beat-room" class="beat clip" data-start="5.95" data-duration="3.7">
+          <h2 id="room-title" class="line"><span class="word"><span class="word-in">VEN A DISFRUTAR EN MESA</span></span></h2>
+          <div id="windows">
+            <div id="win-bandeja" class="window"><img src="assets/parrillada-bandeja.jpg" alt="Bandeja de parrillada" /></div>
+            <div id="win-detalle" class="window"><img src="assets/parrillada-detalle.jpg" alt="Detalle de carnes a la brasa" /></div>
+          </div>
+          <p id="chip-a" class="room-chip">Cachopo cecina y queso · 25 €</p>
+          <p id="chip-b" class="room-chip">Pulpo a la gallega · 15 €</p>
+          <p id="chip-c" class="room-chip">Sidra · 4 € · Postres caseros · 5 €</p>
+        </div>
+
+        <div id="beat-close" class="beat clip" data-start="9.15" data-duration="4.35">
+          <p id="cta" class="cta"><span class="sweep"></span><span class="label">RESERVA MESA O PIDE A CASA</span></p>
+          <div id="close-card">
+            <span>elpuerto-aviles.vercel.app</span>
+            <span class="gold">WhatsApp 684 613 851 · Tel. 985 091 293</span>
+            <span>Plaza Guitarra 2, Avilés · Envío gratis ≥ 30 € · @elpuerto.aviles</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>
+      gsap.registerPlugin(CustomEase);
+      CustomEase.create("brasa", "0.16, 1, 0.3, 1");
+
+      function mountSparks(hostId, count, plane) {
+        const host = document.getElementById(hostId);
+        const colors = ["#D89A52", "#C4491D"];
+        const sparks = [];
+        for (let i = 0; i < count; i += 1) {
+          const spark = document.createElement("span");
+          spark.className = "spark";
+          const size = plane === "back" ? 8 + (i % 3) * 2 : plane === "mid" ? 5 + (i % 3) : 11 + (i % 2) * 3;
+          spark.style.width = size + "px";
+          spark.style.height = size + "px";
+          spark.style.left = (40 + ((i * 97) % 980)) + "px";
+          spark.style.top = (plane === "front" ? 1080 : 180) + ((i * 149) % (plane === "front" ? 560 : 1500)) + "px";
+          spark.style.background = colors[i % 2];
+          spark.style.filter = plane === "front" ? "blur(3px)" : plane === "back" ? "blur(5px)" : "none";
+          spark.style.opacity = plane === "back" ? "0.45" : "0.9";
+          host.appendChild(spark);
+          sparks.push(spark);
+        }
+        return sparks;
+      }
+
+      const back = mountSparks("sparks-back", 7, "back");
+      const mid = mountSparks("sparks-mid", 7, "mid");
+      const front = mountSparks("sparks-front", 6, "front");
+      const tl = gsap.timeline({ paused: true });
+
+      tl.fromTo("#halo-brasa", { x: -30, y: 16 }, { x: 58, y: -36, duration: 2.5, yoyo: true, repeat: 4, ease: "sine.inOut" }, 0);
+      tl.fromTo("#halo-oro", { x: 24, y: -14 }, { x: -52, y: 34, duration: 2.7, yoyo: true, repeat: 4, ease: "sine.inOut" }, 0);
+      function rise(sparks, distance, duration, drift) {
+        sparks.forEach((spark, i) => {
+          tl.fromTo(spark, { y: 0, x: 0 }, { y: -distance, x: i % 2 === 0 ? drift : -drift, duration: duration, repeat: Math.floor(13.5 / duration), ease: "none" }, (i % 4) * 0.06);
+        });
+      }
+      rise(back, 170, 3.1, 12);
+      rise(mid, 340, 2.3, 18);
+      rise(front, 560, 1.7, 26);
+
+      tl.fromTo("#shot-bandeja", { clipPath: "inset(36% 26% 36% 26% round 42px)" }, { clipPath: "inset(0% 0% 0% 0% round 0px)", duration: 0.7, ease: "brasa" }, 0);
+      tl.fromTo("#img-bandeja", { scale: 1.03, x: 0, y: 0 }, { scale: 1.11, x: -18, y: 12, duration: 3.0, ease: "none" }, 0);
+      tl.fromTo("#light-bandeja", { x: -40, y: 20 }, { x: 80, y: -50, duration: 1.6, yoyo: true, repeat: 1, ease: "sine.inOut" }, 0);
+      tl.fromTo("#steam-bandeja", { y: 40, opacity: 0.15 }, { y: -90, opacity: 0.55, duration: 1.5, yoyo: true, repeat: 1, ease: "sine.inOut" }, 0.1);
+
+      tl.fromTo("#logo-stage", { opacity: 0, y: 24, scale: 0.82 }, { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: "brasa" }, 0.08);
+      tl.to("#logo-float", { y: -10, duration: 1.05, yoyo: true, repeat: 11, ease: "sine.inOut" }, 0.7);
+      tl.fromTo("#hook-title .word-in", { clipPath: "inset(0% 0% 100% 0%)", y: 20, filter: "blur(6px)" }, { clipPath: "inset(0% 0% 0% 0%)", y: 0, filter: "blur(0px)", duration: 0.46, stagger: 0.09, ease: "brasa" }, 0.28);
+      tl.fromTo("#hook-badge", { opacity: 0, y: 18, scale: 0.88 }, { opacity: 1, y: 0, scale: 1, duration: 0.42, ease: "brasa" }, 0.58);
+      tl.to("#hook-badge", { scale: 1.05, duration: 0.38, yoyo: true, repeat: 4, ease: "sine.inOut" }, 1.05);
+      tl.fromTo("#hook-badge .sweep", { x: 0 }, { x: 760, duration: 0.7, repeat: 2, ease: "none" }, 0.7);
+      tl.to("#beat-hook", { opacity: 0, y: -18, duration: 0.45, ease: "power2.inOut" }, 2.55);
+
+      tl.fromTo("#shot-detalle", { clipPath: "polygon(100% 0%, 100% 0%, 100% 100%, 100% 100%)" }, { clipPath: "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)", duration: 0.45, ease: "brasa" }, 2.55);
+      tl.fromTo("#img-detalle", { scale: 1.04, x: 16 }, { scale: 1.13, x: -22, duration: 3.85, ease: "none" }, 2.55);
+      tl.fromTo("#light-detalle", { opacity: 0.2, x: 30 }, { opacity: 0.9, x: -40, duration: 0.55, yoyo: true, repeat: 3, ease: "sine.inOut" }, 2.7);
+      tl.fromTo("#steam-detalle", { y: 30, opacity: 0.12 }, { y: -80, opacity: 0.5, duration: 1.2, yoyo: true, repeat: 2, ease: "sine.inOut" }, 2.7);
+      tl.fromTo("#price-title .word-in", { clipPath: "inset(0% 0% 100% 0%)", y: 20, filter: "blur(6px)" }, { clipPath: "inset(0% 0% 0% 0%)", y: 0, filter: "blur(0px)", duration: 0.44, ease: "brasa" }, 2.7);
+      ["#card-a", "#card-b"].forEach((sel, i) => {
+        const at = 2.9 + i * 0.09;
+        tl.fromTo(sel, { opacity: 0, y: 28, rotateX: 12, rotateY: i === 0 ? -8 : 8, filter: "blur(6px)" }, { opacity: 1, y: 0, rotateX: 0, rotateY: 0, filter: "blur(0px)", duration: 0.46, ease: "brasa" }, at);
+        tl.fromTo(sel + " .sweep", { x: 0 }, { x: 980, duration: 0.75, repeat: 3, ease: "none" }, at + 0.15);
+        tl.to(sel, { y: i === 0 ? -10 : -14, rotateY: i === 0 ? 3 : -3, duration: 0.95, yoyo: true, repeat: 2, ease: "sine.inOut" }, at + 0.5);
+      });
+      tl.fromTo("#ribbon", { opacity: 0, y: 20, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.42, ease: "brasa" }, 3.2);
+      tl.to("#ribbon", { y: -6, duration: 0.65, yoyo: true, repeat: 3, ease: "sine.inOut" }, 3.7);
+      tl.to("#beat-price", { opacity: 0, duration: 0.45, ease: "power2.inOut" }, 5.95);
+
+      tl.to("#shot-bandeja", { opacity: 0, duration: 0.45, ease: "power2.inOut" }, 5.95);
+      tl.to("#shot-detalle", { opacity: 0, duration: 0.45, ease: "power2.inOut" }, 5.95);
+      tl.fromTo("#room-title .word-in", { clipPath: "inset(0% 0% 100% 0%)", y: 20, filter: "blur(6px)" }, { clipPath: "inset(0% 0% 0% 0%)", y: 0, filter: "blur(0px)", duration: 0.44, ease: "brasa" }, 6.08);
+      tl.fromTo("#win-bandeja", { opacity: 0, y: 30, rotateY: -16, rotateX: 8 }, { opacity: 1, y: 0, rotateY: -8, rotateX: 4, duration: 0.5, ease: "brasa" }, 6.05);
+      tl.fromTo("#win-detalle", { opacity: 0, y: 36, rotateY: 16, rotateX: 8 }, { opacity: 1, y: 0, rotateY: 8, rotateX: 3, duration: 0.5, ease: "brasa" }, 6.16);
+      tl.to("#win-bandeja", { y: -12, rotateY: -5, duration: 1.0, yoyo: true, repeat: 2, ease: "sine.inOut" }, 6.6);
+      tl.to("#win-detalle", { y: -16, rotateY: 5, duration: 0.95, yoyo: true, repeat: 2, ease: "sine.inOut" }, 6.75);
+      tl.fromTo("#win-bandeja img", { scale: 1.04 }, { scale: 1.12, duration: 3.1, ease: "none" }, 6.05);
+      tl.fromTo("#win-detalle img", { scale: 1.06, x: 10 }, { scale: 1.14, x: -12, duration: 3.0, ease: "none" }, 6.16);
+      ["#chip-a", "#chip-b", "#chip-c"].forEach((sel, i) => {
+        tl.fromTo(sel, { opacity: 0, y: 20, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.4, ease: "brasa" }, 6.35 + i * 0.09);
+        tl.to(sel, { y: -8, duration: 0.7, yoyo: true, repeat: 2, ease: "sine.inOut" }, 6.85 + i * 0.09);
+      });
+      tl.to("#beat-room", { opacity: 0, scale: 0.92, duration: 0.45, ease: "power2.inOut" }, 9.15);
+
+      tl.fromTo("#close-veil", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "power2.inOut" }, 9.15);
+      tl.to("#logo-stage", { scale: 1.12, duration: 0.5, ease: "brasa" }, 9.2);
+      tl.fromTo("#shimmer", { x: -180, opacity: 0 }, { x: 180, opacity: 1, duration: 0.7, ease: "power1.inOut" }, 9.45);
+      tl.to("#shimmer", { opacity: 0, duration: 0.2 }, 10.15);
+      tl.fromTo("#shimmer", { x: -180, opacity: 0 }, { x: 180, opacity: 1, duration: 0.7, ease: "power1.inOut", immediateRender: false }, 11.4);
+      tl.to("#shimmer", { opacity: 0, duration: 0.2 }, 12.1);
+      tl.fromTo("#cta", { opacity: 0, y: 22, scale: 0.88 }, { opacity: 1, y: 0, scale: 1, duration: 0.44, ease: "brasa" }, 9.3);
+      tl.to("#cta", { scale: 1.04, duration: 0.46, yoyo: true, repeat: 7, ease: "sine.inOut" }, 9.8);
+      tl.fromTo("#cta .sweep", { x: 0 }, { x: 980, duration: 0.8, repeat: 4, ease: "none" }, 9.4);
+      tl.fromTo("#close-card", { opacity: 0, y: 20, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.42, ease: "brasa" }, 9.5);
+      tl.to("#close-card", { y: -6, duration: 0.68, yoyo: true, repeat: 4, ease: "sine.inOut" }, 10.05);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
