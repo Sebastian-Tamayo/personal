@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="es" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <script src="assets/CustomEase.min.js"></script>
+    <style>
+      @font-face { font-family: "Fraunces"; src: url("assets/fonts/fraunces-800.ttf") format("truetype"); font-weight: 800; }
+      @font-face { font-family: "Plus Jakarta Sans"; src: url("assets/fonts/jakarta-500.ttf") format("truetype"); font-weight: 500; }
+      @font-face { font-family: "Plus Jakarta Sans"; src: url("assets/fonts/jakarta-600.ttf") format("truetype"); font-weight: 600; }
+      @font-face { font-family: "Plus Jakarta Sans"; src: url("assets/fonts/jakarta-700.ttf") format("truetype"); font-weight: 700; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #1C1613; }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #1C1613;
+        perspective: 1000px;
+      }
+      .shot {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+      }
+      .cam {
+        position: absolute;
+        inset: 0;
+        transform-origin: 50% 46%;
+      }
+      .cam video {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1080px;
+        height: 1920px;
+        object-fit: cover;
+        filter: contrast(1.07) saturate(1.12);
+      }
+      #veil-top, #veil-bottom {
+        position: absolute;
+        left: 0;
+        right: 0;
+        pointer-events: none;
+      }
+      #veil-top {
+        top: 0;
+        height: 620px;
+        background: linear-gradient(180deg, rgba(28, 22, 19, 0.88) 0%, rgba(28, 22, 19, 0.28) 58%, rgba(28, 22, 19, 0) 100%);
+      }
+      #veil-bottom {
+        bottom: 0;
+        height: 760px;
+        background: linear-gradient(0deg, #1C1613 0%, rgba(28, 22, 19, 0.72) 48%, rgba(28, 22, 19, 0) 100%);
+      }
+      .halo {
+        position: absolute;
+        border-radius: 50%;
+        pointer-events: none;
+        mix-blend-mode: screen;
+      }
+      #halo-oro {
+        width: 760px;
+        height: 760px;
+        left: -160px;
+        top: 220px;
+        background: radial-gradient(circle, rgba(216, 154, 82, 0.34) 0%, rgba(196, 73, 29, 0.1) 46%, rgba(28, 22, 19, 0) 72%);
+      }
+      #halo-terra {
+        width: 700px;
+        height: 700px;
+        right: -180px;
+        bottom: 160px;
+        background: radial-gradient(circle, rgba(196, 73, 29, 0.26) 0%, rgba(216, 154, 82, 0.08) 48%, rgba(28, 22, 19, 0) 72%);
+      }
+      .spark { position: absolute; border-radius: 50%; pointer-events: none; background: #D89A52; }
+      #flash {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: radial-gradient(circle at 50% 42%, rgba(250, 243, 232, 0.55) 0%, rgba(216, 154, 82, 0.22) 38%, rgba(28, 22, 19, 0) 72%);
+        opacity: 0;
+      }
+      .wipe {
+        position: absolute;
+        top: -8%;
+        left: -30%;
+        width: 46%;
+        height: 116%;
+        pointer-events: none;
+        background: linear-gradient(108deg, rgba(250, 243, 232, 0) 0%, rgba(216, 154, 82, 0.72) 46%, rgba(196, 73, 29, 0.38) 62%, rgba(250, 243, 232, 0) 100%);
+        opacity: 0;
+      }
+      #diptych {
+        position: absolute;
+        inset: 0;
+        perspective: 1000px;
+      }
+      .window {
+        position: absolute;
+        overflow: hidden;
+        border: 3px solid #D89A52;
+        border-radius: 28px;
+        background: #1C1613;
+        transform-style: preserve-3d;
+        box-shadow: 0 22px 42px rgba(0, 0, 0, 0.42);
+      }
+      .window .cam { transform-origin: 50% 50%; }
+      .window video {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: contrast(1.07) saturate(1.12);
+      }
+      #win-left { left: 70px; top: 500px; width: 430px; height: 620px; }
+      #win-right { left: 530px; top: 620px; width: 410px; height: 540px; }
+      #close-veil {
+        position: absolute;
+        inset: 0;
+        background: rgba(28, 22, 19, 0.84);
+        pointer-events: none;
+      }
+      #safe {
+        position: absolute;
+        top: 230px;
+        right: 140px;
+        bottom: 350px;
+        left: 70px;
+        perspective: 1000px;
+      }
+      #logo-stage {
+        position: absolute;
+        left: 50%;
+        top: 0;
+        width: 188px;
+        margin-left: -94px;
+        transform-style: preserve-3d;
+      }
+      #logo-ring {
+        position: absolute;
+        left: -10px;
+        top: -16px;
+        width: 208px;
+        height: 248px;
+        border-radius: 50%;
+        border: 3px solid #D89A52;
+        box-shadow: 0 0 28px rgba(216, 154, 82, 0.5);
+        pointer-events: none;
+      }
+      #escudo { display: block; width: 188px; height: auto; position: relative; margin: 0 auto; }
+      #shimmer {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(108deg, rgba(250, 243, 232, 0) 36%, rgba(216, 154, 82, 0.9) 50%, rgba(250, 243, 232, 0) 64%);
+        -webkit-mask-image: url("assets/escudo-el-puerto.png");
+        mask-image: url("assets/escudo-el-puerto.png");
+        -webkit-mask-size: 100% auto;
+        mask-size: 100% auto;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        opacity: 0;
+        pointer-events: none;
+      }
+      .beat { position: absolute; inset: 0; }
+      .line {
+        position: absolute;
+        left: 0;
+        right: 0;
+        text-align: center;
+        font-family: "Fraunces", serif;
+        font-weight: 800;
+        color: #FAF3E8;
+        line-height: 1.02;
+        text-shadow: 0 3px 18px rgba(28, 22, 19, 0.9);
+      }
+      .word { display: block; }
+      .word-in { display: inline-block; }
+      #open-title { top: 248px; font-size: 58px; }
+      #parrilla-title { top: 248px; font-size: 52px; }
+      #asador-title { top: 248px; font-size: 52px; }
+      #badge {
+        position: absolute;
+        left: 50%;
+        top: 430px;
+        margin-left: -210px;
+        width: 420px;
+        padding: 16px 18px;
+        border-radius: 999px;
+        background: #C4491D;
+        color: #FAF3E8;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-weight: 700;
+        font-size: 30px;
+        text-align: center;
+        overflow: hidden;
+      }
+      .card {
+        position: absolute;
+        left: 8px;
+        width: 854px;
+        padding: 22px 24px;
+        border-radius: 26px;
+        background: #1C1613;
+        border: 2px solid #D89A52;
+        transform-style: preserve-3d;
+        overflow: hidden;
+      }
+      .card p {
+        position: relative;
+        z-index: 2;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-weight: 700;
+        font-size: 30px;
+        line-height: 1.28;
+        color: #FAF3E8;
+        text-align: center;
+      }
+      .card .sub {
+        display: block;
+        margin-top: 8px;
+        font-weight: 600;
+        font-size: 28px;
+        color: #D89A52;
+      }
+      #parrilla-card { top: 1090px; }
+      #asador-card { top: 1048px; }
+      #envio {
+        display: inline-block;
+        margin: 0 10px 10px 0;
+        padding: 6px 14px;
+        border-radius: 999px;
+        background: #C4491D;
+        color: #FAF3E8;
+        font-size: 28px;
+      }
+      .chip {
+        position: absolute;
+        padding: 14px 18px;
+        border-radius: 999px;
+        background: #FAF3E8;
+        color: #1C1613;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-weight: 700;
+        font-size: 28px;
+        text-align: center;
+      }
+      #chip-sala { left: 8px; top: 1188px; width: 250px; }
+      #chip-recogida { left: 278px; top: 1188px; width: 250px; }
+      #chip-domicilio { left: 548px; top: 1188px; width: 314px; }
+      .sweep {
+        position: absolute;
+        top: -30%;
+        left: -46%;
+        width: 38%;
+        height: 160%;
+        z-index: 1;
+        background: linear-gradient(105deg, rgba(250, 243, 232, 0) 0%, rgba(216, 154, 82, 0.42) 50%, rgba(250, 243, 232, 0) 100%);
+        transform: skewX(-18deg);
+        pointer-events: none;
+      }
+      #cta {
+        position: absolute;
+        left: 50%;
+        top: 980px;
+        width: 820px;
+        margin-left: -410px;
+        padding: 24px 16px;
+        border-radius: 28px;
+        overflow: hidden;
+        background: #C4491D;
+        color: #FAF3E8;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-weight: 700;
+        font-size: 34px;
+        text-align: center;
+        white-space: nowrap;
+      }
+      #cta .label { position: relative; z-index: 2; }
+      #badge .label { position: relative; z-index: 2; }
+      #close-card {
+        position: absolute;
+        left: 8px;
+        top: 1104px;
+        width: 854px;
+        padding: 18px 16px;
+        border-radius: 26px;
+        background: #1C1613;
+        border: 2px solid #D89A52;
+        text-align: center;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-weight: 600;
+        font-size: 28px;
+        line-height: 1.38;
+        color: #FAF3E8;
+      }
+      #close-card .gold { color: #D89A52; font-weight: 700; }
+      #close-card span { display: block; }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="24"
+      data-fps="30"
+      data-width="1080"
+      data-height="1920"
+    >
+      <div id="shot-01" data-layout-allow-overflow data-layout-ignore>
+        <div id="cam-01" class="cam">
+          <video
+            id="cut-01"
+            class="clip"
+            src="clips/cut-01.mp4"
+            muted
+            playsinline
+            data-start="0"
+            data-duration="4.2"
+            data-media-start="0"
+            data-track-index="0"
+            data-automation='{"version":1,"lanes":[{"target":"rate","points":[{"t":0,"v":1.12},{"t":2.1,"v":0.94},{"t":4.2,"v":0.97}]}]}'
+          ></video>
+        </div>
+      </div>
+      <div id="shot-02" data-layout-allow-overflow data-layout-ignore>
+        <div id="cam-02" class="cam">
+          <video
+            id="cut-02"
+            class="clip"
+            src="clips/cut-02.mp4"
+            muted
+            playsinline
+            data-start="3.9"
+            data-duration="4.5"
+            data-media-start="0"
+            data-track-index="0"
+            data-automation='{"version":1,"lanes":[{"target":"rate","points":[{"t":0,"v":1.16},{"t":2.4,"v":0.9},{"t":4.5,"v":0.94}]}]}'
+          ></video>
+        </div>
+      </div>
+      <div id="shot-03" data-layout-allow-overflow data-layout-ignore>
+        <div id="cam-03" class="cam">
+          <video
+            id="cut-03"
+            class="clip"
+            src="clips/cut-03.mp4"
+            muted
+            playsinline
+            data-start="8.1"
+            data-duration="4.5"
+            data-media-start="0"
+            data-track-index="0"
+            data-automation='{"version":1,"lanes":[{"target":"rate","points":[{"t":0,"v":1.14},{"t":2.3,"v":0.92},{"t":4.5,"v":0.96}]}]}'
+          ></video>
+        </div>
+      </div>
+
+      <div id="diptych" data-layout-allow-overflow>
+        <div id="win-left" class="window">
+          <div id="cam-04" class="cam">
+            <video
+              id="cut-04"
+              class="clip"
+              src="clips/cut-04.mp4"
+              muted
+              playsinline
+              data-start="12.3"
+              data-duration="11.7"
+              data-media-start="0"
+              data-track-index="1"
+            ></video>
+          </div>
+        </div>
+        <div id="win-right" class="window">
+          <div id="cam-05" class="cam">
+            <video
+              id="cut-05"
+              class="clip"
+              src="clips/cut-05.mp4"
+              muted
+              playsinline
+              data-start="12.3"
+              data-duration="11.7"
+              data-media-start="0"
+              data-track-index="1"
+            ></video>
+          </div>
+        </div>
+      </div>
+
+      <div id="veil-top" class="clip" data-start="0" data-duration="24" data-layout-ignore></div>
+      <div id="veil-bottom" class="clip" data-start="0" data-duration="24" data-layout-ignore></div>
+      <div id="halo-oro" class="halo clip" data-start="0" data-duration="24" data-layout-ignore></div>
+      <div id="halo-terra" class="halo clip" data-start="0" data-duration="24" data-layout-ignore></div>
+      <div id="sparks-back" class="clip" data-start="0" data-duration="24" data-layout-ignore></div>
+      <div id="sparks-mid" class="clip" data-start="0" data-duration="24" data-layout-ignore></div>
+      <div id="sparks-front" class="clip" data-start="0" data-duration="24" data-layout-ignore></div>
+      <div id="flash" class="clip" data-start="0" data-duration="24" data-layout-ignore></div>
+      <div id="wipe-02" class="wipe clip" data-start="3.85" data-duration="0.5" data-layout-ignore></div>
+      <div id="wipe-03" class="wipe clip" data-start="8.05" data-duration="0.5" data-layout-ignore></div>
+      <div id="wipe-04" class="wipe clip" data-start="12.25" data-duration="0.5" data-layout-ignore></div>
+      <div id="close-veil" class="clip" data-start="16.9" data-duration="7.1" data-layout-ignore></div>
+
+      <div id="safe">
+        <div id="logo-stage" class="clip" data-start="0" data-duration="24">
+          <div id="logo-float">
+            <div id="logo-ring"></div>
+            <img id="escudo" src="assets/escudo-el-puerto.png" alt="El Puerto, Asadero y Parrilla" />
+            <div id="shimmer"></div>
+          </div>
+        </div>
+
+        <div id="beat-open" class="beat clip" data-start="0.08" data-duration="4.04">
+          <h1 id="open-title" class="line">
+            <span class="word"><span class="word-in">PARRILLA Y ASADERO</span></span>
+            <span class="word"><span class="word-in">EN AVILÉS</span></span>
+          </h1>
+          <p id="badge"><span class="sweep"></span><span class="label">PLAZA GUITARRA 2</span></p>
+        </div>
+
+        <div id="beat-parrilla" class="beat clip" data-start="3.9" data-duration="4.5">
+          <h2 id="parrilla-title" class="line"><span class="word"><span class="word-in">CARNES A LA PARRILLA</span></span></h2>
+          <article id="parrilla-card" class="card">
+            <p>Parrilladas Mixtas · 25 € (2p) · 50 € (4p)</p>
+            <span class="sweep"></span>
+          </article>
+        </div>
+
+        <div id="beat-asador" class="beat clip" data-start="8.1" data-duration="4.5">
+          <h2 id="asador-title" class="line"><span class="word"><span class="word-in">DIRECTO DEL ASADOR</span></span></h2>
+          <article id="asador-card" class="card">
+            <p><span id="envio">ENVÍO GRATIS</span>Pack Familiar 2 Pollos Asados · 30 €<span class="sub">con patatas y ensalada</span></p>
+            <span class="sweep"></span>
+          </article>
+        </div>
+
+        <div id="beat-diptych" class="beat clip" data-start="12.3" data-duration="4.85">
+          <p id="chip-sala" class="chip">En Sala</p>
+          <p id="chip-recogida" class="chip">Recogida</p>
+          <p id="chip-domicilio" class="chip">A Domicilio</p>
+        </div>
+
+        <div id="beat-close" class="beat clip" data-start="16.9" data-duration="7.1">
+          <p id="cta"><span class="sweep"></span><span class="label">RESERVA MESA O PIDE A CASA</span></p>
+          <div id="close-card">
+            <span>elpuerto-aviles.vercel.app</span>
+            <span class="gold">WhatsApp 684 613 851 · Tel. 985 091 293</span>
+            <span>Plaza Guitarra 2, Avilés · Envío gratis ≥ 30 € · @elpuerto.aviles</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>
+      gsap.registerPlugin(CustomEase);
+      CustomEase.create("puerto", "0.16, 1, 0.3, 1");
+
+      function mountSparks(hostId, count, plane) {
+        const host = document.getElementById(hostId);
+        const sparks = [];
+        for (let i = 0; i < count; i += 1) {
+          const spark = document.createElement("span");
+          spark.className = "spark";
+          const size = plane === "back" ? 4 + (i % 2) : plane === "mid" ? 5 + (i % 3) : 8 + (i % 2) * 2;
+          spark.style.width = size + "px";
+          spark.style.height = size + "px";
+          spark.style.left = (48 + ((i * 113) % 960)) + "px";
+          spark.style.top = (plane === "front" ? 1280 : 240) + ((i * 157) % (plane === "front" ? 280 : 1200)) + "px";
+          spark.style.filter = plane === "front" ? "blur(3px)" : plane === "back" ? "blur(4px)" : "none";
+          spark.style.opacity = plane === "back" ? "0.4" : "0.82";
+          spark.style.background = i % 2 === 0 ? "#D89A52" : "#C4491D";
+          host.appendChild(spark);
+          sparks.push(spark);
+        }
+        return sparks;
+      }
+
+      const back = mountSparks("sparks-back", 6, "back");
+      const mid = mountSparks("sparks-mid", 6, "mid");
+      const front = mountSparks("sparks-front", 6, "front");
+      const tl = gsap.timeline({ paused: true });
+
+      tl.fromTo("#halo-oro", { x: -28, y: 18 }, { x: 54, y: -34, duration: 3, yoyo: true, repeat: 7, ease: "sine.inOut" }, 0);
+      tl.fromTo("#halo-terra", { x: 22, y: -12 }, { x: -48, y: 30, duration: 3, yoyo: true, repeat: 7, ease: "sine.inOut" }, 0);
+      function rise(sparks, distance, duration, drift) {
+        sparks.forEach((spark, i) => {
+          const repeats = Math.max(0, Math.floor(23.9 / duration) - 1);
+          tl.fromTo(spark, { y: 0, x: 0 }, { y: -distance, x: i % 2 === 0 ? drift : -drift, duration: duration, repeat: repeats, ease: "none" }, (i % 3) * 0.05);
+        });
+      }
+      rise(back, 120, 3.1, 10);
+      rise(mid, 220, 2.4, 16);
+      rise(front, 280, 1.8, 18);
+
+      tl.fromTo("#cam-01", { scale: 1.14 }, { scale: 1.03, duration: 4.2, ease: "none" }, 0);
+      tl.fromTo("#logo-stage", { opacity: 0, y: 24, scale: 0.82 }, { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: "puerto" }, 0.08);
+      tl.fromTo("#logo-ring", { scale: 0.7, opacity: 0, rotate: -20 }, { scale: 1, opacity: 1, rotate: 0, duration: 0.6, ease: "puerto" }, 0.12);
+      tl.to("#logo-ring", { rotate: 18, duration: 2.1, yoyo: true, repeat: 10, ease: "sine.inOut" }, 0.8);
+      tl.to("#logo-float", { y: -10, duration: 1.05, yoyo: true, repeat: 21, ease: "sine.inOut" }, 0.7);
+      tl.fromTo("#open-title .word-in", { clipPath: "inset(0% 0% 100% 0%)", y: 20, filter: "blur(6px)" }, { clipPath: "inset(0% 0% 0% 0%)", y: 0, filter: "blur(0px)", duration: 0.46, stagger: 0.085, ease: "puerto" }, 0.22);
+      tl.to("#open-title", { scale: 1.03, duration: 0.7, yoyo: true, repeat: 3, ease: "sine.inOut" }, 0.8);
+      tl.fromTo("#badge", { opacity: 0, y: 18, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.42, ease: "puerto" }, 0.48);
+      tl.to("#badge", { scale: 1.05, duration: 0.32, yoyo: true, repeat: 5, ease: "sine.inOut" }, 0.95);
+      tl.fromTo("#badge .sweep", { x: 0 }, { x: 620, duration: 0.7, repeat: 3, ease: "none" }, 0.55);
+      tl.to("#beat-open", { opacity: 0, duration: 0.22, ease: "power2.inOut" }, 3.9);
+
+      tl.fromTo("#shot-02", { opacity: 0 }, { opacity: 1, duration: 0.28, ease: "puerto" }, 3.9);
+      tl.fromTo("#cam-02", { scale: 1.03 }, { scale: 1.13, duration: 4.5, ease: "none" }, 3.9);
+      tl.fromTo("#wipe-02", { x: 0, skewX: -18, opacity: 0 }, { x: 1500, skewX: -18, opacity: 1, duration: 0.42, ease: "puerto" }, 3.88);
+      tl.to("#wipe-02", { opacity: 0, duration: 0.08 }, 4.26);
+      tl.fromTo("#flash", { opacity: 0 }, { opacity: 0.7, duration: 0.12, yoyo: true, repeat: 1, ease: "power1.inOut" }, 3.9);
+      tl.fromTo("#parrilla-title .word-in", { clipPath: "inset(0% 0% 100% 0%)", y: 20, filter: "blur(6px)" }, { clipPath: "inset(0% 0% 0% 0%)", y: 0, filter: "blur(0px)", duration: 0.44, ease: "puerto" }, 4.08);
+      tl.to("#parrilla-title", { scale: 1.025, duration: 0.85, yoyo: true, repeat: 2, ease: "sine.inOut" }, 4.6);
+      tl.fromTo("#parrilla-card", { opacity: 0, y: 20, rotateX: 12, rotateY: -8, filter: "blur(6px)" }, { opacity: 1, y: 0, rotateX: 0, rotateY: 0, filter: "blur(0px)", duration: 0.44, ease: "puerto" }, 4.22);
+      tl.fromTo("#parrilla-card .sweep", { x: 0 }, { x: 980, duration: 0.72, repeat: 3, ease: "none" }, 4.34);
+      tl.to("#parrilla-card", { y: -8, rotateY: 3, duration: 0.9, yoyo: true, repeat: 2, ease: "sine.inOut" }, 4.75);
+      tl.to("#beat-parrilla", { opacity: 0, duration: 0.2, ease: "power2.inOut" }, 8.1);
+
+      tl.fromTo("#shot-03", { opacity: 0 }, { opacity: 1, duration: 0.28, ease: "puerto" }, 8.1);
+      tl.fromTo("#cam-03", { scale: 1.02 }, { scale: 1.12, duration: 4.5, ease: "none" }, 8.1);
+      tl.fromTo("#wipe-03", { x: 0, skewX: -18, opacity: 0 }, { x: 1500, skewX: -18, opacity: 1, duration: 0.42, ease: "puerto" }, 8.08);
+      tl.to("#wipe-03", { opacity: 0, duration: 0.08 }, 8.46);
+      tl.fromTo("#flash", { opacity: 0 }, { opacity: 0.65, duration: 0.12, yoyo: true, repeat: 1, ease: "power1.inOut", immediateRender: false }, 8.1);
+      tl.fromTo("#asador-title .word-in", { clipPath: "inset(0% 0% 100% 0%)", y: 20, filter: "blur(6px)" }, { clipPath: "inset(0% 0% 0% 0%)", y: 0, filter: "blur(0px)", duration: 0.44, ease: "puerto" }, 8.28);
+      tl.to("#asador-title", { scale: 1.025, duration: 0.85, yoyo: true, repeat: 2, ease: "sine.inOut" }, 8.8);
+      tl.fromTo("#asador-card", { opacity: 0, y: 20, rotateX: 10, filter: "blur(6px)" }, { opacity: 1, y: 0, rotateX: 0, filter: "blur(0px)", duration: 0.44, ease: "puerto" }, 8.42);
+      tl.fromTo("#asador-card .sweep", { x: 0 }, { x: 980, duration: 0.7, repeat: 3, ease: "none" }, 8.54);
+      tl.to("#asador-card", { y: -8, rotateY: -3, duration: 0.85, yoyo: true, repeat: 2, ease: "sine.inOut" }, 8.9);
+      tl.to("#envio", { scale: 1.06, duration: 0.32, yoyo: true, repeat: 5, ease: "sine.inOut" }, 8.65);
+      tl.to("#beat-asador", { opacity: 0, duration: 0.22, ease: "power2.inOut" }, 12.3);
+
+      tl.fromTo("#wipe-04", { x: 0, skewX: -18, opacity: 0 }, { x: 1500, skewX: -18, opacity: 1, duration: 0.42, ease: "puerto" }, 12.26);
+      tl.to("#wipe-04", { opacity: 0, duration: 0.08 }, 12.64);
+      tl.fromTo("#win-left", { opacity: 0, x: -36, rotateY: -16, rotateX: 8 }, { opacity: 1, x: 0, rotateY: -8, rotateX: 4, duration: 0.46, ease: "puerto" }, 12.3);
+      tl.fromTo("#win-right", { opacity: 0, x: 36, rotateY: 16, rotateX: 8 }, { opacity: 1, x: 0, rotateY: 8, rotateX: 3, duration: 0.46, ease: "puerto" }, 12.38);
+      tl.to("#win-left", { y: -12, rotateY: -4, duration: 0.95, yoyo: true, repeat: 10, ease: "sine.inOut" }, 12.8);
+      tl.to("#win-right", { y: 10, rotateY: 4, duration: 0.9, yoyo: true, repeat: 11, ease: "sine.inOut" }, 12.88);
+      tl.fromTo("#cam-04", { scale: 1.04, x: -8 }, { scale: 1.12, x: 10, duration: 11.7, ease: "none" }, 12.3);
+      tl.fromTo("#cam-05", { scale: 1.1, x: 8 }, { scale: 1.03, x: -10, duration: 11.7, ease: "none" }, 12.3);
+      ["#chip-sala", "#chip-recogida", "#chip-domicilio"].forEach((sel, i) => {
+        const at = 12.58 + i * 0.085;
+        tl.fromTo(sel, { opacity: 0, y: 18, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.38, ease: "puerto" }, at);
+        tl.to(sel, { y: -8, duration: 0.7, yoyo: true, repeat: 4, ease: "sine.inOut" }, at + 0.4);
+      });
+      tl.to("#beat-diptych", { opacity: 0, duration: 0.22, ease: "power2.inOut" }, 16.9);
+
+      tl.fromTo("#close-veil", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.inOut" }, 16.9);
+      tl.to("#diptych", { scale: 0.92, y: -18, duration: 7.1, ease: "none" }, 16.9);
+      tl.to("#logo-stage", { scale: 1.14, duration: 0.5, ease: "puerto" }, 16.96);
+      tl.fromTo("#shimmer", { x: -160, opacity: 0 }, { x: 160, opacity: 1, duration: 0.7, ease: "power1.inOut" }, 17.1);
+      tl.to("#shimmer", { opacity: 0, duration: 0.2 }, 17.8);
+      tl.fromTo("#shimmer", { x: -160, opacity: 0 }, { x: 160, opacity: 1, duration: 0.7, ease: "power1.inOut", immediateRender: false }, 20.2);
+      tl.to("#shimmer", { opacity: 0, duration: 0.2 }, 20.9);
+      tl.fromTo("#shimmer", { x: -160, opacity: 0 }, { x: 160, opacity: 1, duration: 0.7, ease: "power1.inOut", immediateRender: false }, 22.4);
+      tl.to("#shimmer", { opacity: 0, duration: 0.2 }, 23.1);
+      tl.fromTo("#cta", { opacity: 0, y: 22, scale: 0.88 }, { opacity: 1, y: 0, scale: 1, duration: 0.44, ease: "puerto" }, 17.18);
+      tl.to("#cta", { scale: 1.04, duration: 0.46, yoyo: true, repeat: 12, ease: "sine.inOut" }, 17.68);
+      tl.fromTo("#cta .sweep", { x: 0 }, { x: 980, duration: 0.7, repeat: 5, ease: "none" }, 17.18);
+      tl.fromTo("#close-card", { opacity: 0, y: 20, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.42, ease: "puerto" }, 17.32);
+      tl.to("#close-card", { y: -6, duration: 0.68, yoyo: true, repeat: 8, ease: "sine.inOut" }, 17.8);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
