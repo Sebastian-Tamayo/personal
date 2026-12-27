@@ -8,40 +8,40 @@
       "file": "clips/cut-01.mp4",
       "source": "IMG_7672.MOV",
       "sourceStart": 4.5,
-      "sourceEnd": 7.5,
-      "timeline": "0.0-2.4",
+      "sourceEnd": 9.3,
+      "timeline": "0.0-4.2",
       "beat": "Apertura: parrillada jugosa en mesa"
     },
     {
       "file": "clips/cut-02.mp4",
       "source": "IMG_7685.MOV",
       "sourceStart": 2.5,
-      "sourceEnd": 6.1,
-      "timeline": "2.1-4.8",
+      "sourceEnd": 8.1,
+      "timeline": "3.9-8.4",
       "beat": "Carnes a la parrilla"
     },
     {
       "file": "clips/cut-03.mp4",
       "source": "IMG_2738.MOV",
       "sourceStart": 1.0,
-      "sourceEnd": 4.2,
-      "timeline": "4.5-7.2",
+      "sourceEnd": 6.5,
+      "timeline": "8.1-12.6",
       "beat": "Pollos en el asador"
     },
     {
       "file": "clips/cut-04.mp4",
       "source": "IMG_7671.MOV",
       "sourceStart": 1.0,
-      "sourceEnd": 8.2,
-      "timeline": "6.9-13.5",
+      "sourceEnd": 13.2,
+      "timeline": "12.3-24.0",
       "beat": "Diptico: plato en mesa"
     },
     {
       "file": "clips/cut-05.mp4",
       "source": "IMG_7687.MOV",
       "sourceStart": 17.5,
-      "sourceEnd": 24.7,
-      "timeline": "6.9-13.5",
+      "sourceEnd": 29.7,
+      "timeline": "12.3-24.0",
       "beat": "Diptico: corte y emplatado"
     }
   ]
