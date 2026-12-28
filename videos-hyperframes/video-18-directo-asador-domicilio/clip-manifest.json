@@ -1,0 +1,29 @@
+{
+  "composition": "video-18-directo-asador-domicilio",
+  "cuts": [
+    {
+      "id": "cut-01",
+      "file": "clips/cut-01.mp4",
+      "sourceFile": "IMG_7567.MOV",
+      "tStart": 28.00,
+      "tEnd": 31.80,
+      "shotType": "asador-espadas-pase"
+    },
+    {
+      "id": "cut-02",
+      "file": "clips/cut-02.mp4",
+      "sourceFile": "IMG_7567.MOV",
+      "tStart": 46.00,
+      "tEnd": 50.47,
+      "shotType": "asador-despacho-pieza"
+    },
+    {
+      "id": "cut-03",
+      "file": "clips/cut-03.mp4",
+      "sourceFile": "IMG_7575.MOV",
+      "tStart": 2.00,
+      "tEnd": 9.40,
+      "shotType": "zona-despacho-encargos"
+    }
+  ]
+}

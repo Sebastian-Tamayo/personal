@@ -1,0 +1,38 @@
+{
+  "composition": "video-16-tour-asadero-aviles",
+  "cuts": [
+    {
+      "id": "cut-01",
+      "file": "clips/cut-01.mp4",
+      "sourceFile": "IMG_7595.MOV",
+      "tStart": 0.20,
+      "tEnd": 3.70,
+      "shotType": "apertura-exterior-entrada",
+      "crop": "left facade, chalkboard excluded"
+    },
+    {
+      "id": "cut-02",
+      "file": "clips/cut-02.mp4",
+      "sourceFile": "IMG_2735.MOV",
+      "tStart": 6.00,
+      "tEnd": 12.40,
+      "shotType": "recorrido-amplio-salon"
+    },
+    {
+      "id": "cut-03",
+      "file": "clips/cut-03.mp4",
+      "sourceFile": "IMG_2744.MOV",
+      "tStart": 2.00,
+      "tEnd": 8.00,
+      "shotType": "plano-amplio-barra"
+    },
+    {
+      "id": "cut-04",
+      "file": "clips/cut-04.mp4",
+      "sourceFile": "IMG_7600.MOV",
+      "tStart": 18.00,
+      "tEnd": 25.40,
+      "shotType": "rincon-mesas-listas"
+    }
+  ]
+}

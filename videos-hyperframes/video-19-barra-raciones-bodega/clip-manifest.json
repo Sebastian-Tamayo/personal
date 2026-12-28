@@ -1,0 +1,29 @@
+{
+  "composition": "video-19-barra-raciones-bodega",
+  "cuts": [
+    {
+      "id": "cut-01",
+      "file": "clips/cut-01.mp4",
+      "sourceFile": "IMG_2744.MOV",
+      "tStart": 9.80,
+      "tEnd": 13.60,
+      "shotType": "barra-tiradores-botelleria"
+    },
+    {
+      "id": "cut-02",
+      "file": "clips/cut-02.mp4",
+      "sourceFile": "IMG_2742.MOV",
+      "tStart": 0.00,
+      "tEnd": 5.30,
+      "shotType": "barra-interior-asientos"
+    },
+    {
+      "id": "cut-03",
+      "file": "clips/cut-03.mp4",
+      "sourceFile": "IMG_7586.MOV",
+      "tStart": 0.50,
+      "tEnd": 6.50,
+      "shotType": "estanteria-bodega-vasos"
+    }
+  ]
+}
