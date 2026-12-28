@@ -1,0 +1,53 @@
+{
+  "composition": "videos-hyperframes/video-15-plan-mesa-asadero",
+  "cuts": [
+    {
+      "id": "cut-01",
+      "file": "clips/cut-01.mp4",
+      "sourceFile": "IMG_7701.MOV",
+      "tStart": 0.05,
+      "tEnd": 2.85,
+      "shotType": "entrada interior con profundidad de escalera y mesas al fondo"
+    },
+    {
+      "id": "cut-02",
+      "file": "clips/cut-02.mp4",
+      "sourceFile": "IMG_7566.MOV",
+      "tStart": 16.4,
+      "tEnd": 19.7,
+      "shotType": "mostrador del asador con pollos y parrilla, inedito"
+    },
+    {
+      "id": "cut-03",
+      "file": "clips/cut-03.mp4",
+      "sourceFile": "IMG_7690.MOV",
+      "tStart": 4.7,
+      "tEnd": 8.0,
+      "shotType": "sala y mesa larga con comensales mientras llega el plato"
+    },
+    {
+      "id": "cut-04",
+      "file": "clips/cut-04.mp4",
+      "sourceFile": "IMG_7690.MOV",
+      "tStart": 16.5,
+      "tEnd": 19.9,
+      "shotType": "plano amplio de la mesa del comedor, separado mas de 6 s del corte anterior"
+    },
+    {
+      "id": "cut-05",
+      "file": "clips/cut-05.mp4",
+      "sourceFile": "IMG_7700.MOV",
+      "tStart": 0.7,
+      "tEnd": 3.4,
+      "shotType": "detalle de mesa puesta con cesta de pan y platos"
+    },
+    {
+      "id": "cut-06",
+      "file": "clips/cut-06.mp4",
+      "sourceFile": "IMG_7703.MOV",
+      "tStart": 4.0,
+      "tEnd": 7.7,
+      "shotType": "mesa calida de sobremesa con bebidas y plato compartido"
+    }
+  ]
+}
