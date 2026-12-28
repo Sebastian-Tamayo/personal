@@ -1,0 +1,29 @@
+{
+  "composition": "video-17-mesa-parrillada-sala",
+  "cuts": [
+    {
+      "id": "cut-01",
+      "file": "clips/cut-01.mp4",
+      "sourceFile": "IMG_7572.MOV",
+      "tStart": 10.00,
+      "tEnd": 14.00,
+      "shotType": "mesas-comedor"
+    },
+    {
+      "id": "cut-02",
+      "file": "clips/cut-02.mp4",
+      "sourceFile": "IMG_7573.MOV",
+      "tStart": 2.00,
+      "tEnd": 6.60,
+      "shotType": "pase-sala-mesas"
+    },
+    {
+      "id": "cut-03",
+      "file": "clips/cut-03.mp4",
+      "sourceFile": "IMG_7545.MOV",
+      "tStart": 12.00,
+      "tEnd": 20.00,
+      "shotType": "ambiente-sala-calida"
+    }
+  ]
+}

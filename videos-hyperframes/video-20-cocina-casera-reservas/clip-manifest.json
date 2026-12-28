@@ -1,0 +1,29 @@
+{
+  "composition": "video-20-cocina-casera-reservas",
+  "cuts": [
+    {
+      "id": "cut-01",
+      "file": "clips/cut-01.mp4",
+      "sourceFile": "IMG_7747.MOV",
+      "tStart": 1.50,
+      "tEnd": 5.03,
+      "shotType": "detalle-escultura-iluminacion"
+    },
+    {
+      "id": "cut-02",
+      "file": "clips/cut-02.mp4",
+      "sourceFile": "IMG_7572.MOV",
+      "tStart": 25.00,
+      "tEnd": 30.50,
+      "shotType": "servicio-salon-calido"
+    },
+    {
+      "id": "cut-03",
+      "file": "clips/cut-03.mp4",
+      "sourceFile": "IMG_7599.MOV",
+      "tStart": 1.00,
+      "tEnd": 8.80,
+      "shotType": "sala-mesas-servicio"
+    }
+  ]
+}
