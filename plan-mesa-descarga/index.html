@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Descargar vídeo · El Puerto</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --ground: #1C1613;
+        --cream: #FAF3E8;
+        --gold: #D89A52;
+        --accent: #C4491D;
+        --ink: #FAF3E8;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: var(--ground);
+        color: var(--ink);
+        font-family: Georgia, "Times New Roman", serif;
+      }
+      main {
+        width: min(520px, 100%);
+        margin: 0 auto;
+        padding: 28px 20px 48px;
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-size: 32px;
+        line-height: 1.1;
+        font-weight: 500;
+      }
+      p { margin: 0 0 16px; line-height: 1.45; }
+      .kicker {
+        margin-bottom: 10px;
+        color: var(--gold);
+        font-family: system-ui, sans-serif;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+      video {
+        display: block;
+        width: auto;
+        max-width: 100%;
+        height: auto;
+        max-height: 62vh;
+        margin: 18px auto;
+        background: #000;
+        border-radius: 16px;
+      }
+      a.btn {
+        display: block;
+        margin: 12px 0;
+        padding: 16px 18px;
+        border-radius: 14px;
+        background: var(--accent);
+        color: var(--cream);
+        font-family: system-ui, sans-serif;
+        font-size: 18px;
+        font-weight: 700;
+        text-align: center;
+        text-decoration: none;
+      }
+      ol {
+        margin: 22px 0 0;
+        padding-left: 22px;
+        color: var(--cream);
+        font-family: system-ui, sans-serif;
+        font-size: 16px;
+      }
+      li { margin: 8px 0; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="kicker">El Puerto</p>
+      <h1>Descargar el vídeo</h1>
+      <p>Plan de mesa en Plaza Guitarra 2, Avilés. El archivo dura 14 segundos y pesa unos 27 MB.</p>
+      <video controls playsinline preload="metadata" src="/__cursor/assets/video-15-plan-mesa-asadero.mp4"></video>
+      <a class="btn" href="/__cursor/assets/video-15-plan-mesa-asadero.mp4" download="video-15-plan-mesa-asadero.mp4">Abrir el vídeo para guardarlo</a>
+      <ol>
+        <li>Pulsa el botón. El vídeo se abre fuera del chat.</li>
+        <li>En el iPhone, pulsa Compartir.</li>
+        <li>Elige Guardar vídeo, o Guardar en Archivos.</li>
+      </ol>
+    </main>
+  </body>
+</html>
